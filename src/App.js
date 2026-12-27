@@ -1,15 +1,28 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Nav from './components/Nav';
+import SiteFooter from './components/SiteFooter';
 import Home from './pages/Home';
 import About from './pages/About';
 import Work from './pages/Work';
-import CP from './pages/CP';
 import Contact from './pages/Contact';
+import Achievements from './pages/CP';
+import { Projects, ProjectDetail } from './pages/Projects';
+import { useLocation } from 'react-router-dom';
+
+function RouteScroll() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname, hash]);
+  return null;
+}
 
 function App() {
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('theme') || 'dark';
+    return localStorage.getItem('theme') || 'light';
   });
 
   useEffect(() => {
@@ -23,14 +36,20 @@ function App() {
 
   return (
     <BrowserRouter>
+      <RouteScroll />
       <Nav theme={theme} toggleTheme={toggleTheme} />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
+        <Route path="/experience" element={<Work />} />
         <Route path="/work" element={<Work />} />
-        <Route path="/cp" element={<CP />} />
+        <Route path="/achievements" element={<Achievements />} />
+        <Route path="/cp" element={<Achievements />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/:slug" element={<ProjectDetail />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
+      <SiteFooter />
     </BrowserRouter>
   );
 }

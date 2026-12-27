@@ -1,0 +1,10 @@
+.card { display: flex; flex-direction: column; min-height: 310px; padding: clamp(20px, 3vw, 30px); border: 1.5px solid #181b27; border-radius: 20px 20px 20px 6px; box-shadow: 4px 4px 0 #181b27; color: #181b27; transition: transform .18s ease, box-shadow .18s ease; }
+.card:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 #181b27; }
+.blue { background: var(--card-accent-blue); }.coral { background: var(--card-accent-coral); }.yellow { background: var(--card-accent-yellow); }.lime { background: var(--card-accent-lime); }
+.top, .bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.top { font-size: .65rem; font-weight: 850; letter-spacing: .09em; text-transform: uppercase; }
+.symbol { font-size: 2.5rem; line-height: 1; margin: 20px 0 12px; }
+.card h3 { font-size: clamp(1.5rem, 2.6vw, 2.15rem); line-height: 1.04; letter-spacing: -.055em; }
+.card p { margin: 10px 0 22px; font-size: .9rem; line-height: 1.55; }
+.bottom { margin-top: auto; border-top: 1px solid #181b2740; padding-top: 12px; font-size: .77rem; font-weight: 850; }
+.bottom b { font-size: 1.3rem; }

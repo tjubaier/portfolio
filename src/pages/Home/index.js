@@ -1,121 +1,91 @@
 import React from 'react';
-import styles from './Home.module.css';
 import { Link } from 'react-router-dom';
+import styles from './Home.module.css';
+import { projects } from '../../data/projects';
+import { ROLES } from '../../data/experience';
+import ProjectCard from '../../components/ProjectCard';
+import { Signature } from '../../components/Brand';
+import ContactForm from '../../components/ContactForm';
 
-const FEATURED_PROJECTS = [
-  {
-    id: 'ai-rlhf',
-    tag: 'Featured work',
-    tagAccent: 'AI Training',
-    title: 'AI Code Evaluation & RLHF',
-    description:
-      'Evaluated LLM-generated Python, C++, and JavaScript solutions across 13+ months at Turing, Superannotate, and Remotask. Platinum Tasker status at Remotask (top quality tier).',
-    stack: ['Python', 'C++', 'JavaScript', 'RLHF'],
-    image: null,
-  },
+const PROOF = [
+  { value: '5×', label: 'BDMO regional champion', detail: '2012–2016', tone: 'lime' },
+  { value: '1st', label: 'BDMO national champion', detail: '2015', tone: 'coral' },
+  { value: '1871', label: 'Codeforces peak rating', detail: 'Expert · 979 solved', tone: 'blue' },
+  { value: '#14', label: 'ICPC Dhaka Regional', detail: '2019 · DU_Crackplatoon', tone: 'yellow' },
 ];
 
-const QUICK_STATS = [
-  { value: '1871',  label: 'Codeforces rating',  sub: 'Expert tier' },
-  { value: 'Top 2%', label: 'LeetCode',          sub: '611 problems solved' },
-  { value: '13+',   label: 'months RLHF',         sub: 'Turing · Superannotate · Remotask' },
-];
+const ROLE_SUMMARIES = {
+  Turing: 'Evaluated AI-generated code and built tests for edge cases.',
+  'TigerIT Bangladesh Ltd.': 'Developed real-time communication and AI-integrated monitoring features.',
+  SuperAnnotate: 'Reviewed programming assistants and wrote reference solutions.',
+  Outlier: 'Reviewed generated code for data structures and algorithms tasks.'
+};
+
+const FEATURED = ['smart-city-monitoring', 'commchat-calls', 'game-server']
+  .map(slug => projects.find(project => project.slug === slug));
 
 export default function Home() {
-  return (
-    <main className={styles.main}>
-
-      {/* ── Hero ─────────────────────────────────────── */}
-      <section className={styles.hero}>
-        <div className={styles.heroTag}>
-          <span className={styles.tagPill}>AI Training Engineer</span>
-          <span className={styles.tagDivider} />
-          <span className={styles.tagLabel}>Open to remote roles</span>
+  return <main className={styles.main}>
+    <section className={styles.hero}>
+      <div className={styles.heroCopy}>
+        <h1 className={styles.heroSignature}><span className={styles.visuallyHidden}>Tasnim Jubaier</span><Signature /></h1>
+        <div className={styles.heroRole}><span className={styles.eyebrowDot} /> SOFTWARE ENGINEER · AI CODE EVALUATOR</div>
+        <p className={styles.heroIntro}>I’m a software engineer based in Dhaka, Bangladesh. My work includes real-time communication systems, computer vision integrations, and AI code evaluation.</p>
+        <p className={styles.heroIntro}>I’m currently exploring opportunities in AI training, code evaluation, and software engineering.</p>
+        <div className={styles.heroActions}>
+          <Link className={styles.primaryButton} to="/experience">View experience <span>↗</span></Link>
+          <Link className={styles.secondaryButton} to="/contact">Contact me</Link>
         </div>
-
-        <h1 className={styles.heroTitle}>
-          I evaluate LLMs,<br />
-          build backend systems,<br />
-          and solve hard problems.
-        </h1>
-
-        <p className={styles.heroSub}>
-          13+ months evaluating LLM-generated code at Turing and Superannotate.
-          Codeforces Expert. ICPC regionalist. Previously at TigerIT Bangladesh.
-        </p>
-
-        <div className={styles.heroCTAs}>
-          <Link to="/work" className={styles.ctaPrimary}>See my work →</Link>
-          <Link to="/contact" className={styles.ctaSecondary}>Get in touch</Link>
-        </div>
-
-        <Link to="/about" className={styles.heroAboutLink}>
-          <img src="/cafe-2024-cropped_3.jpeg" alt="Tasnim Jubaier" className={styles.avatarEmoji} />
-          About — Tasnim Jubaier
-        </Link>
-      </section>
-
-      {/* ── Quick stats ───────────────────────────────── */}
-      <div className={styles.statsRow}>
-        {QUICK_STATS.map(s => (
-          <div key={s.label} className={styles.statCard}>
-            <span className={styles.statValue}>{s.value}</span>
-            <span className={styles.statLabel}>{s.label}</span>
-            <span className={styles.statSub}>{s.sub}</span>
-          </div>
-        ))}
       </div>
+      <div className={styles.portraitStage}>
+        <div className={styles.portraitShape} />
+        <img className={styles.portrait} src="/tasnim-jubaier-portrait.jpg" alt="Tasnim Jubaier" />
+        <div className={styles.portraitNote}><span>Based in</span><b>Dhaka, Bangladesh</b></div>
+        <span className={styles.portraitStar} aria-hidden="true">✳</span>
+      </div>
+    </section>
 
-      {/* ── Featured project card ─────────────────────── */}
-      {FEATURED_PROJECTS.map(p => (
-        <section key={p.id} className={styles.projectCard}>
-          <div className={styles.projectImageWrap}>
-            <div className={styles.projectImageInner}>
-              {/* Placeholder — replace with screenshot */}
-              <div className={styles.imagePlaceholder}>
-                <div className={styles.placeholderLines}>
-                  <div className={styles.pLine} style={{ width: '60%' }} />
-                  <div className={styles.pLine} style={{ width: '80%' }} />
-                  <div className={styles.pLine} style={{ width: '45%' }} />
-                  <div className={styles.pLine} style={{ width: '70%' }} />
-                  <div className={styles.pLine} style={{ width: '55%' }} />
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className={styles.projectMeta}>
-            <div className={styles.projectTopRow}>
-              <div className={styles.projectTagRow}>
-                <span className={styles.projectTagAccent}>{p.tagAccent}</span>
-                <span className={styles.projectTagLabel}>{p.tag}</span>
-              </div>
-            </div>
-            <h2 className={styles.projectTitle}>{p.title}</h2>
-            <p className={styles.projectDesc}>{p.description}</p>
-            <div className={styles.projectStack}>
-              {p.stack.map(t => (
-                <span key={t} className={styles.stackTag}>{t}</span>
-              ))}
-            </div>
-            <Link to="/work" className={styles.caseStudyLink}>
-              Read case study →
-            </Link>
-          </div>
-        </section>
-      ))}
+    <section className={styles.currentChapter}>
+      <div className={styles.currentKicker}>CURRENT FOCUS</div>
+      <div className={styles.currentBody}>
+        <h2>AI code evaluation</h2>
+        <p>At Turing, I evaluated AI-generated solutions in Python, C++, and JavaScript. I identified failure modes, reported fixes, and developed test patterns for edge cases.</p>
+        <Link to="/experience#turing" className={styles.currentLink}>Turing experience ↗</Link>
+      </div>
+      <div className={styles.currentMark} aria-hidden="true">∑</div>
+    </section>
 
-      {/* ── Footer ────────────────────────────────────── */}
-      <footer className={styles.footer}>
-        <p className={styles.footerText}>© 2026 / Tasnim Jubaier</p>
-        <div className={styles.footerLinks}>
-          <a href="https://github.com/tasnimjubaier" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/tasnim-jubaier" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href="https://codeforces.com/profile/psyre" target="_blank" rel="noreferrer">Codeforces</a>
-          <a href="https://leetcode.com/u/tasnimjubaier" target="_blank" rel="noreferrer">LeetCode</a>
-          <a href="mailto:tasnimjubaier@gmail.com">Email</a>
-        </div>
-      </footer>
+    <section className={styles.throughline}>
+      <div className={styles.throughlineHeader}>
+        <div className={styles.eyebrow}>WORK HISTORY</div><h2>Professional experience</h2>
+        <Link className={styles.underLink} to="/experience">View all experience ↗</Link>
+      </div>
+      <div className={styles.pillarGrid}>{ROLES.map((job, index) => <article key={job.company} className={`${styles.pillar} ${styles[['pillarBlue','pillarCoral','pillarLime','pillarCoral'][index]]}`}>
+        <span className={styles.pillarNumber}>0{index + 1}</span>
+        <h3>{job.company} · {job.role}</h3><small>{job.dates}</small><p>{ROLE_SUMMARIES[job.company]}</p>
+      </article>)}</div>
+    </section>
 
-    </main>
-  );
+    <section className={styles.selected} aria-labelledby="selected-title">
+      <div className={styles.sectionIntro}><div className={styles.eyebrow}>PROJECTS</div>
+        <h2 id="selected-title">Selected projects</h2>
+        <p>Examples of my work in computer vision, real-time communication, and game backends.</p>
+      </div>
+      <div className={styles.projectGrid}>{FEATURED.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} />)}</div>
+      <Link className={styles.underLink} to="/projects">View all projects ↗</Link>
+    </section>
+
+    <section className={styles.proof} aria-labelledby="proof-title">
+      <div className={styles.sectionIntro}>
+        <div className={styles.eyebrow}>COMPETITIVE PROGRAMMING &amp; MATHEMATICS</div>
+        <h2 id="proof-title">Selected achievements</h2>
+      </div>
+      <div className={styles.proofGrid}>{PROOF.map(item => <article className={`${styles.proofCard} ${styles[item.tone]}`} key={item.label}>
+        <strong>{item.value}</strong><span>{item.label}</span><small>{item.detail}</small>
+      </article>)}</div>
+      <Link className={styles.underLink} to="/achievements">View achievement timeline ↗</Link>
+    </section>
+
+    <div className={styles.contactSection}><ContactForm /></div>
+  </main>;
 }

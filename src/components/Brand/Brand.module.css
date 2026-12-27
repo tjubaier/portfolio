@@ -1,0 +1,5 @@
+.art { display: block; }
+.art img { width: 100%; height: auto; }
+.art .dark { display: none; }
+:global([data-theme="dark"]) .art .light { display: none; }
+:global([data-theme="dark"]) .art .dark { display: block; }

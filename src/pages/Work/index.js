@@ -1,132 +1,58 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { Link } from 'react-router-dom';
 import styles from './Work.module.css';
 
-const PROJECTS = [
-  {
-    id: 'ai-rlhf',
-    title: 'AI Code Evaluation & RLHF',
-    oneLiner: 'Evaluated LLM-generated Python, C++, and JavaScript solutions across 13+ months at Turing, Superannotate, and Remotask.',
-    problem:
-      'LLMs fail in non-obvious ways on algorithmic tasks — off-by-one errors, wrong base cases, hallucinated APIs, incorrect complexity analysis. Catching these requires both algorithmic depth and systematic QA discipline.',
-    role:
-      'Reviewed model-generated code, identified failure modes, wrote correct reference solutions, and produced structured feedback reports used in training data quality improvement. Achieved Platinum Tasker status at Remotask.',
-    outcomes: [
-      '13+ months continuous evaluation work across three platforms',
-      'Platinum Tasker at Remotask — top quality tier',
-      'Specialised in Python algorithm tasks and C++ competitive-style problems',
-    ],
-    stack: ['Python', 'C++', 'JavaScript', 'RLHF pipelines'],
-    year: '2023 – Present',
-    link: null,
-  },
-  {
-    id: 'commchat',
-    title: 'Commchat — Cross-Platform Desktop Communication',
-    oneLiner: 'Desktop communication app with audio/video calling via Janus WebRTC, built at TigerIT Bangladesh.',
-    problem:
-      'Needed a stable, cross-platform desktop calling experience integrated with a WebRTC media server. Desktop + Electron frontend collaboration added integration complexity.',
-    role:
-      'Built backend components and WebRTC integrations for the desktop layer. Handled the audio/video pipeline, event coordination via MQTT, and integration boundaries between .NET and the Electron frontend.',
-    outcomes: [
-      'Shipped working call flows with cross-platform desktop support',
-      'Production app — live at commchat.com',
-    ],
-    stack: ['.NET', 'C#', 'Avalonia UI', 'Janus WebRTC', 'MQTT'],
-    year: '2021 – 2023',
-    link: 'https://commchat.com',
-  },
-  {
-    id: 'smart-city',
-    title: 'Smart City Monitoring — RTSP + AI Integration',
-    oneLiner: 'Desktop app that ingests RTSP camera feeds and calls AI model APIs to extract traffic/object metrics for city operators.',
-    problem:
-      'Reliable RTSP stream ingestion + consistent AI API integration + operator-facing UI, all in a single desktop application.',
-    role:
-      'Implemented the RTSP processing pipeline, frame-sampling loop, and HTTP integration with AI model services (including timeout/retry/backoff). Built the SQL storage layer and WPF operator UI.',
-    outcomes: [
-      'Delivered functioning monitoring workflow with AI-assisted metrics extraction',
-      'Integrated with multiple AI model endpoints for object/traffic classification',
-    ],
-    stack: ['.NET', 'C#', 'WPF', 'SQL', 'RTSP', 'HttpClient', 'AI model APIs'],
-    year: '2022',
-    link: null,
-  },
-];
+import { ROLES } from '../../data/experience';
 
-export default function Work() {
-  const [expanded, setExpanded] = useState(null);
-
-  const toggle = (id) => setExpanded(prev => prev === id ? null : id);
-
-  return (
-    <main className={styles.main}>
-      <h1 className={styles.pageTitle}>Projects — Tasnim Jubaier</h1>
-
-      <div className={styles.projectList}>
-        {PROJECTS.map(p => {
-          const isOpen = expanded === p.id;
-          return (
-            <article key={p.id} className={`${styles.projectCard} ${isOpen ? styles.cardOpen : ''}`}>
-
-              {/* ── Image area ── */}
-              <div className={styles.cardImage}>
-                <div className={styles.imagePlaceholder}>
-                  <span className={styles.imagePlaceholderTitle}>{p.title}</span>
-                </div>
-              </div>
-
-              {/* ── Summary row ── */}
-              <div className={styles.cardSummary}>
-                <div className={styles.cardLeft}>
-                  <div className={styles.cardYear}>{p.year}</div>
-                  <h2 className={styles.cardTitle}>{p.title}</h2>
-                  <p className={styles.cardOneLiner}>{p.oneLiner}</p>
-                  <div className={styles.cardTags}>
-                    {p.stack.map(t => (
-                      <span key={t} className={styles.tag}>{t}</span>
-                    ))}
-                  </div>
-                </div>
-                <div className={styles.cardActions}>
-                  {p.link && (
-                    <a href={p.link} target="_blank" rel="noreferrer" className={styles.viewLink}>
-                      View project →
-                    </a>
-                  )}
-                  <button
-                    className={styles.expandBtn}
-                    onClick={() => toggle(p.id)}
-                    aria-expanded={isOpen}
-                  >
-                    {isOpen ? 'Less ↑' : 'Case study ↓'}
-                  </button>
-                </div>
-              </div>
-
-              {/* ── Expanded case study ── */}
-              {isOpen && (
-                <div className={styles.caseStudy}>
-                  <div className={styles.caseBlock}>
-                    <h3 className={styles.caseHeading}>The problem</h3>
-                    <p className={styles.caseText}>{p.problem}</p>
-                  </div>
-                  <div className={styles.caseBlock}>
-                    <h3 className={styles.caseHeading}>My role</h3>
-                    <p className={styles.caseText}>{p.role}</p>
-                  </div>
-                  <div className={styles.caseBlock}>
-                    <h3 className={styles.caseHeading}>Outcomes</h3>
-                    <ul className={styles.outcomeList}>
-                      {p.outcomes.map((o, i) => <li key={i}>{o}</li>)}
-                    </ul>
-                  </div>
-                </div>
-              )}
-
-            </article>
-          );
-        })}
+export default function Experience() {
+  return <main className={styles.main}>
+    <header className={styles.pageHeader}>
+      <div className={styles.eyebrow}>PROFESSIONAL EXPERIENCE</div>
+      <h1>Professional <em>experience</em></h1>
+      <p>My experience includes software engineering, AI code evaluation, and coordinating product development and deployment.</p>
+      <nav className={styles.jumpNav} aria-label="Experience sections">
+        {ROLES.map(job => <a key={job.company} href={`#${job.company.split(' ')[0].toLowerCase()}`}>{job.company.split(' ')[0]} ↓</a>)}
+        <Link to="/projects">Projects ↗</Link>
+      </nav>
+    </header>
+    <section className={styles.roleList} aria-label="Professional experience">
+      {ROLES.map((job, index) => <article id={job.company.split(' ')[0].toLowerCase()} className={`${styles.roleCard} ${styles[job.tone]}`} key={job.company}>
+        <div className={styles.roleSide}>
+          <span className={styles.roleNumber}>0{index + 1} / EXPERIENCE</span>
+          <span className={styles.roleLabel}>{job.label}</span>
+          <h2 className={styles.roleCompany}>{job.company}</h2>
+          <div className={styles.roleName}>{job.role}</div>
+          <div className={styles.dates}>{job.dates}</div>
+        </div>
+        <div className={styles.roleDetails}>
+          <p className={styles.roleIntro}>{job.intro}</p>
+          <ul>{job.bullets.map(item => <li key={item}>{item}</li>)}</ul>
+          <div className={styles.tags}>{job.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+          {job.projects && <div className={styles.projectLinks}><b>Related projects</b>
+            <Link to="/projects/commchat-calls">Commchat Calls ↗</Link>
+            <Link to="/projects/smart-city-monitoring">Smart City Monitoring ↗</Link>
+          </div>}
+        </div>
+      </article>)}
+    </section>
+    <section className={styles.reviewDemo}>
+      <div className={styles.demoBadge}>ILLUSTRATIVE EXAMPLE</div>
+      <div className={styles.demoGrid}>
+        <div><div className={styles.eyebrow}>HOW I REVIEW CODE</div><h2>Code review example</h2></div>
+        <div className={styles.demoBody}><p>This example shows how a binary-search loop can miss the final candidate.</p><p>For example, searching for 3 in [1, 3] can return −1 if the loop stops when the two bounds meet. The final candidate still needs checking.</p><p>I trace the bounds, test the counterexample, and explain the correction. This example is synthetic and independent of employer work.</p></div>
       </div>
-    </main>
-  );
+      <pre className={styles.codeSample}><code>{`def search(values, target):
+    low, high = 0, len(values) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if values[mid] == target:
+            return mid
+        if values[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1`}</code></pre>
+    </section>
+    <div className={styles.nextLink}><Link to="/projects">Explore selected projects ↗</Link><Link to="/contact">Contact me ↗</Link></div>
+  </main>;
 }

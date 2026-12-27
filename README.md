@@ -1,71 +1,35 @@
-# Tasnim Jubaier — Portfolio
+# Tasnim Jubaier · Portfolio
 
-Personal portfolio website for Tasnim Jubaier, software engineer and AI code evaluator based in Dhaka, Bangladesh.
+A recruiter-focused portfolio covering software engineering, AI code evaluation, competitive programming, and mathematics.
 
-**Live site:** _coming soon_  
-**Repo:** https://github.com/tasnimjubaier/portfolio
-
----
-
-## Stack
-
-- React 19 + React Router v6
-- CSS Modules
-- No UI framework — built from scratch
-- Dark / light theme (CSS custom properties, persisted to `localStorage`)
-
-## Pages
-
-| Route | Description |
-|-------|-------------|
-| `/` | Hero, stats, featured project |
-| `/about` | Bio, work history, education, skills — sidebar TOC |
-| `/work` | Project case studies (expandable) |
-| `/cp` | Competitive programming record — platforms, contests, awards |
-| `/contact` | Open-to list + all contact/profile links |
-
-## Running locally
+## Run locally
 
 ```bash
-npm install
-npm start
+npm ci
+HOST=127.0.0.1 PORT=3030 BROWSER=none npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-## Building
+Open [http://127.0.0.1:3030](http://127.0.0.1:3030).
 
 ```bash
-npm run build
+CI=true npm run build
+CI=true npm test -- --watch=false
 ```
 
-Output goes to `build/`. Ready to deploy to any static host (Vercel, Netlify, GitHub Pages).
+## Routes
 
-## Project structure
+| Route | Content |
+| --- | --- |
+| `/` | Landing page and selected work |
+| `/experience` | Employment, dates, contributions, and an illustrative code review |
+| `/projects` | Selected project collection |
+| `/projects/:slug` | Project case study |
+| `/achievements` | Interactive horizontal achievement timeline, list view, and online judges |
+| `/about` | Background, education, and skills |
+| `/contact` | Role interests and contact information |
 
-```
-src/
-├── App.js                  # Router + theme state
-├── index.css               # Theme tokens (CSS vars), reset, dot-grid bg
-├── components/
-│   └── Nav/                # Fixed pill nav — icons, live clock, theme toggle
-└── pages/
-    ├── Home/               # Hero + stats + featured project card
-    ├── About/              # Two-column layout with sticky sidebar TOC
-    ├── Work/               # Case study cards (expandable)
-    ├── CP/                 # Competitive programming record
-    └── Contact/            # Links + open-to section
-```
+Project content lives in `src/data/projects.js`. The achievement timeline uses original SVG illustrations and a curved, selectable rail. Vertical page scrolling advances the rail while the featured card stays in view. Visitors can also navigate with the arrow controls, keyboard, horizontal scrolling, or touch swipes. It automatically uses the list view when reduced motion is enabled. Visitors can also select the list view manually.
 
-## Adding your headshot
+The [Flowing Timeline preview](https://flowingtimeline.framer.website/) informed the rail and featured-card interaction. The React implementation and illustrations are original.
 
-Drop `headshot.jpg` into `/public/` and update `About/index.js`:
-
-```js
-// In the avatarCircle div, replace the "TJ" text with:
-style={{ backgroundImage: "url('/headshot.jpg')", backgroundSize: 'cover' }}
-```
-
----
-
-Built by [Tasnim Jubaier](mailto:tasnimjubaier@gmail.com)
+The Vercel configuration supports client-side route refreshes. Deployment and external profile updates require separate approval.

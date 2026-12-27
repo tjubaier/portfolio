@@ -1,11 +1,11 @@
 import React from 'react';
 import styles from './Contact.module.css';
+import ContactForm from '../../components/ContactForm';
 
 const OPEN_TO = [
-  'AI training and RLHF contractor work — immediate',
-  'Freelance Python / backend engineering',
-  'Founding engineer or early AI engineer roles at remote-first startups',
-  'Collaborations on interesting technical problems',
+  'AI code evaluation and RLHF work',
+  'Python and software engineering roles involving coding models or AI quality',
+  'Software engineering roles where algorithms, backend work, or applied AI are useful',
 ];
 
 const LINKS = [
@@ -58,16 +58,18 @@ export default function Contact() {
     <main className={styles.main}>
 
       <div className={styles.intro}>
-        <h1 className={styles.pageTitle}>Get in touch</h1>
+        <div className={styles.eyebrow}>CONTACT</div>
+        <h1 className={styles.pageTitle}>Contact <em>me</em></h1>
         <p className={styles.pageText}>
-          I'm open to AI training contracts, freelance backend work, and founding engineer conversations.
-          Best way to reach me is email or LinkedIn — I respond within 24 hours.
+          I’m exploring opportunities in AI code evaluation and software engineering. I prefer remote work and am also open to hybrid and on-site roles.
         </p>
       </div>
 
+      <div className={styles.formSection}><ContactForm /></div>
+
       {/* ── Open to ───────────────────────────────── */}
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Currently open to</h2>
+        <h2 className={styles.sectionTitle}>Roles and interests</h2>
         <ul className={styles.openList}>
           {OPEN_TO.map((item, i) => (
             <li key={i} className={styles.openItem}>
@@ -80,7 +82,7 @@ export default function Contact() {
 
       {/* ── Links ─────────────────────────────────── */}
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Contact & profiles</h2>
+        <h2 className={styles.sectionTitle}>Email & profiles</h2>
         <div className={styles.linkGrid}>
           {LINKS.map(link => {
             const Icon = link.icon;

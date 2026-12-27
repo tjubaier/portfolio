@@ -1,0 +1,22 @@
+.section { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); gap: clamp(24px, 5vw, 72px); padding: clamp(24px, 4.5vw, 56px); background: var(--surface); border: 1px solid var(--border); border-radius: 23px 23px 23px 7px; }
+.kicker { color: var(--accent); font-size: .68rem; font-weight: 900; letter-spacing: .14em; }
+.intro h2 { margin: 12px 0; color: var(--text); font-size: clamp(1.9rem, 3.5vw, 3rem); line-height: 1.05; letter-spacing: -.055em; }
+.intro p { color: var(--text-muted); font-size: .94rem; line-height: 1.65; max-width: 390px; }
+.intro a, .error a { display: inline-block; margin-top: 16px; font-size: .82rem; font-weight: 800; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.field label { font-size: .8rem; color: var(--text); font-weight: 800; }
+.field input, .field textarea { width: 100%; min-width: 0; padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; font-size: .92rem; }
+.field textarea { resize: vertical; min-height: 130px; }
+.field input:focus, .field textarea:focus, .actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.field input::placeholder, .field textarea::placeholder { color: var(--text-subtle); opacity: 1; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.actions button { padding: 12px 17px; display: inline-flex; align-items: center; gap: 15px; color: #181b27; background: var(--card-accent-lime); border: 1.5px solid #181b27; border-radius: 10px; box-shadow: 3px 3px 0 #181b27; font-size: .85rem; font-weight: 850; }
+.actions button:disabled { opacity: .65; cursor: wait; }
+.success { color: var(--text); font-size: .85rem; }
+.error { border-left: 3px solid var(--accent); padding-left: 12px; color: var(--text); font-size: .85rem; }
+.error a { margin-top: 4px; }
+.trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 760px) { .section { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
