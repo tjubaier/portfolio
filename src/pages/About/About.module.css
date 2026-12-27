@@ -1,40 +1,81 @@
-.main { position: relative; z-index: 1; max-width: 1150px; margin: 0 auto; padding: 148px clamp(20px, 6vw, 84px) 78px; }
+.main { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 148px clamp(20px, 6vw, 84px) 78px; }
 .eyebrow { color: var(--accent); font-size: .68rem; font-weight: 900; letter-spacing: .14em; }
-.header { padding-bottom: 73px; border-bottom: 1px solid var(--border); }
+.subEyebrow { color: var(--accent); font-size: .64rem; font-weight: 900; letter-spacing: .13em; margin-bottom: 12px; }
+.header { padding-bottom: 64px; border-bottom: 1px solid var(--border); }
 .introGrid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(35px, 8vw, 115px); margin-top: 21px; align-items: start; }
 .introGrid h1 { color: var(--text); font-size: 2.25rem; line-height: 1.08; letter-spacing: -.045em; font-weight: 700; }
-.introGrid h1 em { color: var(--accent); font-style: normal; }
+.introGrid h1 em, .skillsHeader h2 em { color: var(--accent); font-style: normal; }
 .bio { padding-top: 7px; }
 .bio p { margin-bottom: 14px; color: var(--text-muted); font-size: .98rem; line-height: 1.75; }
-.education { position: relative; display: grid; grid-template-columns: .7fr 1.5fr auto; align-items: center; gap: 25px; margin: 44px 0 82px; padding: 28px 32px; overflow: hidden; border: 1.5px solid #181b27; border-radius: 17px 17px 17px 5px; background: var(--card-accent-lime); color: #181b27; box-shadow: 4px 4px 0 #181b27; }
-.eduYear { font-size: .76rem; font-weight: 850; }
-.education h2 { margin-top: 6px; font-size: 1.5rem; letter-spacing: -.045em; }
-.education p { margin-top: 2px; font-size: .84rem; }
-.eduMark { color: rgba(24,27,39,.14); font-size: 4rem; font-weight: 900; letter-spacing: -.12em; line-height: 1; }
-.skillsSection { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(34px, 7vw, 94px); padding-bottom: 82px; }
-.skillsHeader h2 { margin-top: 16px; color: var(--text); font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.03; letter-spacing: -.06em; }
-.skillGroups { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
-.skillGroup { min-height: 145px; padding: 19px; border: 1px solid var(--border); border-radius: 15px; background: var(--surface); }
-.skillGroup h3 { margin-bottom: 14px; color: var(--text); font-size: .83rem; letter-spacing: -.02em; }
-.skillGroup div { display: flex; flex-wrap: wrap; gap: 6px; }
-.skillGroup span { padding: 5px 8px; border-radius: 7px; background: var(--tag-bg); color: var(--tag-text); font-size: .65rem; font-weight: 700; }
-.personalNote { display: grid; grid-template-columns: 80px 1fr; gap: 22px; padding: clamp(25px, 5vw, 48px); background: var(--card-accent-blue); border: 1.5px solid #181b27; border-radius: 21px 21px 21px 6px; color: #181b27; }
+.bio strong { color: var(--text); font-weight: 700; }
+
+/* ── Skills bento ───────────────────────────────────────── */
+.skillsSection { padding: 68px 0 74px; border-bottom: 1px solid var(--border); }
+.skillsHeader { max-width: 680px; margin-bottom: 30px; }
+.skillsHeader h2 { margin-top: 12px; color: var(--text); font-size: clamp(2rem, 4vw, 3.05rem); line-height: 1.04; letter-spacing: -.055em; }
+.skillsHeader p { margin-top: 12px; color: var(--text-muted); font-size: .96rem; line-height: 1.65; }
+.skillsBento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.skillColumn { display: flex; flex-direction: column; border: 1.5px solid var(--border); border-radius: 20px; background: var(--surface); overflow: hidden; }
+.skillGroup { padding: 22px 24px; }
+.skillGroup + .skillGroup { border-top: 1px solid var(--border); }
+.skillGroupHead { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.skillDot { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--card-border); flex-shrink: 0; }
+.blue { background: var(--card-accent-blue); }
+.coral { background: var(--card-accent-coral); }
+.yellow { background: var(--card-accent-yellow); }
+.lime { background: var(--card-accent-lime); }
+.skillGroup h3 { color: var(--text); font-size: .94rem; font-weight: 800; letter-spacing: -.02em; }
+.skillPills { display: flex; flex-wrap: wrap; gap: 8px; }
+.skillPills span { padding: 6px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--tag-bg); color: var(--tag-text); font-size: .74rem; font-weight: 700; line-height: 1.2; }
+
+/* ── Education + coursework + CSEDU projects ────────────── */
+.educationSection { padding: 68px 0 74px; }
+.education { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 28px 32px; overflow: hidden; border: 1px solid var(--card-border); border-radius: 22px; background: var(--card-accent-lime); color: var(--card-text); box-shadow: var(--card-shadow); }
+.eduYear { font-size: .78rem; font-weight: 850; letter-spacing: .04em; }
+.eduContent { min-width: 0; }
+.education h2 { margin-top: 6px; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.045em; }
+.education p { margin-top: 4px; font-size: .88rem; opacity: .88; }
+.eduMark { width: 78px; height: 96px; display: grid; place-items: center; overflow: hidden; padding: 5px; border: 1px solid var(--card-border); border-radius: 14px; background: var(--logo-surface); }
+.eduMark img { width: 100%; height: 100%; object-fit: contain; }
+
+.eduDetails { margin-top: 24px; padding: 26px 28px; border: 1.5px solid var(--border); border-radius: 20px; background: var(--surface); }
+.courseworkBlock { padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+.coursePills { display: flex; flex-wrap: wrap; gap: 8px; }
+.coursePills span { padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-secondary); color: var(--text); font-size: .76rem; font-weight: 700; }
+
+.eduProjectsBlock { padding-top: 24px; }
+.eduProjectsHead { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.eduProjectsHead h3 { color: var(--text); font-size: clamp(1.3rem, 2.4vw, 1.75rem); letter-spacing: -.04em; }
+.inlineLink { color: var(--text); font-size: .8rem; font-weight: 800; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; white-space: nowrap; }
+.eduProjectGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.eduProjectCard { display: flex; flex-direction: column; min-height: 200px; padding: 18px 20px; border: 1px solid var(--card-border); border-radius: 19px; color: var(--card-text); box-shadow: var(--card-shadow); transition: transform .2s ease, box-shadow .2s ease; }
+.eduProjectCard:hover { transform: translateY(-3px); box-shadow: var(--card-shadow-hover); }
+.eduProjectMeta { display: flex; justify-content: space-between; gap: 10px; font-size: .63rem; font-weight: 850; letter-spacing: .09em; text-transform: uppercase; opacity: .78; }
+.eduProjectCard h4 { margin: 10px 0 8px; font-size: 1.15rem; line-height: 1.2; letter-spacing: -.03em; }
+.eduProjectCard p { font-size: .82rem; line-height: 1.5; opacity: .88; margin-bottom: 16px; }
+.eduProjectFoot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--card-border); font-size: .74rem; font-weight: 850; }
+.eduProjectFoot b { font-size: 1.1rem; }
+
+/* ── Community note ─────────────────────────────────────── */
+.personalNote { display: grid; grid-template-columns: 80px 1fr; gap: 22px; padding: clamp(25px, 5vw, 48px); background: var(--card-accent-blue); border: 1.5px solid var(--card-border); border-radius: 21px 21px 21px 6px; color: var(--card-text); }
 .noteGlyph { font-size: 3.7rem; font-family: Georgia, serif; line-height: .9; }
-.personalNote blockquote { max-width: 760px; margin: 14px 0; font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.05; letter-spacing: -.055em; font-weight: 800; }
+.personalNote h2 { margin: 12px 0; font-size: clamp(1.6rem, 3.5vw, 2.6rem); line-height: 1.1; letter-spacing: -.05em; }
 .personalNote p { max-width: 650px; font-size: .85rem; line-height: 1.65; opacity: .82; }
+.communityLink { display: inline-block; margin-top: 15px; font-size: .8rem; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
 .nextLinks { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 17px; border-top: 1px solid var(--border); }
 .nextLinks a { color: var(--text); font-size: .81rem; font-weight: 850; }
 .nextLinks span { color: var(--accent); padding-left: 7px; }
-@media (max-width: 720px) {
+
+@media (max-width: 780px) {
   .main { padding: 116px 18px 58px; }
-  .header { padding-bottom: 48px; }
-  .introGrid, .skillsSection { grid-template-columns: 1fr; gap: 24px; }
+  .header { padding-bottom: 44px; }
+  .introGrid, .skillsBento, .eduProjectGrid { grid-template-columns: 1fr; gap: 18px; }
   .introGrid h1 { font-size: 1.875rem; }
-  .education { grid-template-columns: 1fr auto; margin: 32px 0 58px; padding: 22px; }
-  .eduYear { grid-column: 1 / -1; }
-  .skillsSection { padding-bottom: 58px; }
+  .skillsSection, .educationSection { padding: 48px 0; }
+  .education { grid-template-columns: 70px minmax(0, 1fr); gap: 16px; padding: 22px; }
+  .eduMark { width: 64px; height: 80px; }
+  .eduYear { grid-column: 2; }
+  .eduDetails { padding: 20px; }
+  .eduProjectsHead { align-items: start; flex-direction: column; gap: 8px; }
   .personalNote { grid-template-columns: 1fr; gap: 10px; }
 }
-@media (max-width: 460px) { .skillGroups { grid-template-columns: 1fr; } }
-.personalNote h2 { margin: 12px 0; font-size: clamp(1.6rem, 3.5vw, 2.6rem); line-height: 1.1; letter-spacing: -.05em; }
-.communityLink { display: inline-block; margin-top: 15px; font-size: .8rem; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }

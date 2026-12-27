@@ -2,6 +2,7 @@ import React from 'react';
 import { act, render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
+import About from './pages/About';
 import Experience from './pages/Work';
 import Achievements from './pages/CP';
 import { Projects, ProjectDetail } from './pages/Projects';
@@ -24,13 +25,15 @@ test('landing page links to contact and each selected project', () => {
   });
 });
 
-test('experience includes confirmed roles and dates', () => {
+test('experience includes provided roles and dates', () => {
   render(<MemoryRouter><Experience /></MemoryRouter>);
-  ['Turing', 'TigerIT Bangladesh Ltd.', 'SuperAnnotate', 'Outlier'].forEach(name =>
+  ['Turing', 'TigerIT Bangladesh Ltd.', 'SuperAnnotate', 'Outlier', 'CodeMarshal'].forEach(name =>
     expect(screen.getByRole('heading', { name })).toBeTruthy()
   );
   expect(screen.getByText('Jan 2024 – Jul 2026')).toBeTruthy();
   expect(screen.getByText('Sep 2023 – Dec 2023 · Remote')).toBeTruthy();
+  expect(screen.getByText('May 2018 – December 2018')).toBeTruthy();
+  expect(screen.getByText('Authored several articles on fundamental C programming for the website eshikkha.net.')).toBeTruthy();
 });
 
 test('project collection opens a matching detail route', () => {
@@ -41,6 +44,35 @@ test('project collection opens a matching detail route', () => {
   fireEvent.click(screen.getByRole('heading', { name: 'Commchat Calls' }).closest('a'));
   expect(screen.getByRole('heading', { name: 'Commchat Calls', level: 1 })).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'What I worked on' })).toBeTruthy();
+});
+
+test('about page includes revamped skills, coursework, and university projects', () => {
+  render(<MemoryRouter><About /></MemoryRouter>);
+  expect(screen.getByRole('heading', { name: 'Languages' })).toBeTruthy();
+  expect(screen.getByRole('heading', { name: 'AI & code evaluation' })).toBeTruthy();
+  expect(screen.getByText('Operating Systems (DUOS / ARM Cortex-M4)')).toBeTruthy();
+  expect(screen.getByText('Database Management Systems-I (CSE2211)')).toBeTruthy();
+  ['DUOS24 — Bare-Metal OS Kernel & Bootloader', 'BDMO Relational Database', 'Algorithm Visualization Tool', 'Keep Healthy (Personal Health Assistant)', 'Microcontroller Rubik’s Cube Solver'].forEach(name => {
+    expect(screen.getByRole('heading', { name })).toBeTruthy();
+  });
+});
+
+test('university project case study renders details and diagrams', () => {
+  render(<MemoryRouter initialEntries={['/projects/bdmo-database']}><Routes>
+    <Route path="/projects/:slug" element={<ProjectDetail />} />
+  </Routes></MemoryRouter>);
+  expect(screen.getByRole('heading', { name: 'BDMO Relational Database', level: 1 })).toBeTruthy();
+  expect(screen.getByText('CSE2211 · Database Management Systems-I')).toBeTruthy();
+  expect(screen.getByAltText(/Entity-relationship diagram/i)).toBeTruthy();
+});
+
+test('duos24 case study renders kernel highlights without a repository link', () => {
+  render(<MemoryRouter initialEntries={['/projects/duos24-os-kernel']}><Routes>
+    <Route path="/projects/:slug" element={<ProjectDetail />} />
+  </Routes></MemoryRouter>);
+  expect(screen.getByRole('heading', { name: 'DUOS24 — Bare-Metal OS Kernel & Bootloader', level: 1 })).toBeTruthy();
+  expect(screen.queryByText('View repository on GitHub ↗')).toBeNull();
+  expect(screen.getByText(/SVC and PendSV handlers/)).toBeTruthy();
 });
 
 test('timeline offers a list view', () => {

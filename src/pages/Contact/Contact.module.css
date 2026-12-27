@@ -7,13 +7,13 @@
 .section { margin-bottom: 62px; }
 .sectionTitle { margin-bottom: 20px; color: var(--text); font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 830; line-height: 1.1; letter-spacing: -.045em; }
 .openList { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.openItem { min-height: 135px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px; border: 1.5px solid #181b27; border-radius: 14px 14px 14px 5px; color: #181b27; font-size: .84rem; font-weight: 780; line-height: 1.45; }
+.openItem { min-height: 135px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px; border: 1.5px solid var(--card-border); border-radius: 14px 14px 14px 5px; color: var(--card-text); font-size: .84rem; font-weight: 780; line-height: 1.45; }
 .openItem:nth-child(3n + 1) { background: var(--card-accent-lime); }.openItem:nth-child(3n + 2) { background: var(--card-accent-blue); }.openItem:nth-child(3n) { background: var(--card-accent-coral); }
-.openDot { width: 9px; height: 9px; border-radius: 50%; background: #181b27; }
+.openDot { width: 9px; height: 9px; border-radius: 50%; background: var(--card-text); }
 .linkGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
 .linkCard { min-width: 0; display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); transition: transform .16s ease, background .16s ease; }
 .linkCard:hover { transform: translateY(-2px); background: var(--card-hover); }
-.linkIcon { width: 39px; height: 39px; flex: 0 0 39px; display: grid; place-items: center; border-radius: 11px; background: var(--tag-bg); color: var(--text); }
+.linkIcon { width: 39px; height: 39px; flex: 0 0 39px; display: grid; place-items: center; border-radius: 11px; background: var(--logo-surface); color: var(--text); }
 .linkContent { flex: 1; min-width: 0; }
 .linkLabel { display: block; margin-bottom: 2px; color: var(--text-subtle); font-size: .66rem; font-weight: 850; text-transform: uppercase; letter-spacing: .08em; }
 .linkValue { display: block; overflow: hidden; color: var(--text); font-size: .84rem; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
@@ -28,3 +28,5 @@
 @media (max-width: 480px) { .linkGrid { grid-template-columns: 1fr; } }
 
 .formSection { margin-bottom: 62px; }
+
+.linkIcon img { width: 22px; height: 22px; object-fit: contain; }

@@ -37,7 +37,7 @@ function Atom({ color, id }) {
       <circle cx={i === 0 ? 400 : 290} cy={i === 0 ? 88 : 82} r="4" fill={color} />
     </g>)}
     <circle cx="340" cy="96" r="13" fill={`url(#${id}-shine)`} />
-    <circle cx="336" cy="91" r="3" fill="#fff" opacity=".8" />
+    <circle cx="336" cy="91" r="3" fill={color} opacity=".8" />
   </g>;
 }
 
@@ -99,15 +99,15 @@ export default function MilestoneArtwork({ category, variant }) {
   return <svg viewBox="0 0 480 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true" width="100%" height="100%">
     <defs>
       <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="1" y2="1"><stop stopColor={dark} /><stop offset="1" stopColor={mid} /></linearGradient>
-      <radialGradient id={`${id}-shine`}><stop stopColor="#fff" /><stop offset=".38" stopColor={light} /><stop offset="1" stopColor={mid} /></radialGradient>
-      <radialGradient id={`${id}-halo`}><stop stopColor={light} stopOpacity=".25" /><stop offset="1" stopColor={light} stopOpacity="0" /></radialGradient>
-      <pattern id={`${id}-grid`} width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke={light} strokeOpacity=".15" strokeWidth=".7" /></pattern>
+      <radialGradient id={`${id}-shine`}><stop stopColor={light} /><stop offset=".38" stopColor={light} /><stop offset="1" stopColor={mid} /></radialGradient>
+      <radialGradient id={`${id}-halo`}><stop stopColor={light} stopOpacity=".14" /><stop offset="1" stopColor={light} stopOpacity="0" /></radialGradient>
+      <pattern id={`${id}-grid`} width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke={light} strokeOpacity=".1" strokeWidth=".7" /></pattern>
       <linearGradient id={`${id}-fade`}><stop stopColor={dark} stopOpacity=".65" /><stop offset=".55" stopColor={dark} stopOpacity="0" /></linearGradient>
     </defs>
     <rect width="480" height="190" fill={`url(#${id}-bg)`} />
     <rect width="480" height="190" fill={`url(#${id}-grid)`} />
     <ellipse cx="340" cy="96" rx="132" ry="98" fill={`url(#${id}-halo)`} />
-    <g fill="none" stroke={light} opacity=".17">
+    <g fill="none" stroke={light} opacity=".12">
       {[54, 75, 96, 117].map(r => <ellipse key={r} cx="340" cy="95" rx={r} ry={r * .68} transform="rotate(-19 340 95)" />)}
       <path d="M226 95H455 M340 12V178" strokeDasharray="3 5" />
     </g>

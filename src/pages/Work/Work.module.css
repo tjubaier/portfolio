@@ -4,21 +4,28 @@
 .pageHeader h1 { margin: 18px 0 18px; color: var(--text); font-size: 2.25rem; line-height: 1.08; letter-spacing: -.045em; font-weight: 700; }
 .pageHeader h1 em { color: var(--accent); font-style: normal; }
 .pageHeader p { max-width: 660px; color: var(--text-muted); font-size: 1.06rem; line-height: 1.7; }
-.roleList { display: flex; flex-direction: column; gap: 22px; }
-.roleCard { display: grid; grid-template-columns: minmax(235px, .72fr) minmax(0, 1.5fr); overflow: hidden; border: 1.5px solid #181b27; border-radius: 22px 22px 22px 6px; color: #181b27; box-shadow: 6px 6px 0 #181b27; }
+.roleList { display: flex; flex-direction: column; gap: 26px; }
+.roleCard { position: relative; display: grid; grid-template-columns: minmax(270px, .72fr) minmax(0, 1.45fr); overflow: hidden; border: 1px solid var(--card-border); border-radius: 25px; color: var(--card-text); box-shadow: var(--card-shadow); transition: transform .25s ease, box-shadow .25s ease; }
+.roleCard:hover { transform: translateY(-3px); box-shadow: var(--card-shadow-hover); }
 .turing { background: var(--card-accent-blue); }.tiger { background: var(--card-accent-coral); }
-.roleSide { position: relative; padding: 28px 26px; border-right: 1px solid rgba(24,27,39,.22); }
-.roleNumber { display: block; color: rgba(24,27,39,.54); font-size: .7rem; font-weight: 900; }
-.roleLabel { display: block; margin-top: 42px; color: rgba(24,27,39,.65); font-size: .62rem; font-weight: 900; letter-spacing: .1em; line-height: 1.5; }
-.roleCompany { margin-top: 10px; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; font-weight: 880; letter-spacing: -.07em; }
-.roleName { margin-top: 8px; max-width: 240px; font-size: .86rem; font-weight: 800; line-height: 1.4; }
-.roleDetails { padding: 28px clamp(22px, 4vw, 46px); }
-.roleIntro { max-width: 700px; margin-bottom: 17px; font-size: 1.03rem; font-weight: 700; line-height: 1.55; letter-spacing: -.015em; }
+.roleSide { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 240px; padding: 30px 22px 30px 92px; border-right: 1px solid var(--card-border); background: var(--card-panel-soft); }
+.roleNumber { display: block; color: var(--card-soft); font-size: .7rem; font-weight: 900; }
+.roleLabel { display: block; margin-top: 0; padding-right: 10px; color: var(--card-muted); font-size: .59rem; font-weight: 900; letter-spacing: .075em; line-height: 1.55; overflow-wrap: anywhere; }
+.roleIdentity { display: block; margin-top: 12px; }
+.roleIdentityText { min-width: 0; }
+.companyLogo { position: absolute; top: 92px; left: 20px; width: 58px; height: 58px; display: grid; place-items: center; overflow: hidden; padding: 7px; border: 1px solid var(--card-border); border-radius: 18px; background: var(--logo-surface); box-shadow: 0 5px 14px #181b2712; transition: transform .25s ease; }
+.roleCard:hover .companyLogo { transform: translateY(-2px) rotate(-2deg); }
+.companyLogo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.companyLogo img.markOnly { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.roleCompany { font-size: clamp(1.45rem, 2vw, 1.8rem); line-height: 1.08; font-weight: 760; letter-spacing: -.045em; overflow-wrap: normal; }
+.roleName { margin-top: 8px; max-width: 240px; font-size: .86rem; font-weight: 700; line-height: 1.45; }
+.roleDetails { align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 34px clamp(26px, 4vw, 52px); background: var(--card-panel); }
+.roleIntro { max-width: 700px; margin-bottom: 17px; font-size: 1rem; font-weight: 680; line-height: 1.6; letter-spacing: -.012em; }
 .roleDetails ul { display: grid; gap: 10px; }
-.roleDetails li { position: relative; padding-left: 20px; color: rgba(24,27,39,.83); font-size: .86rem; line-height: 1.55; }
-.roleDetails li::before { position: absolute; left: 0; top: 0; content: '↗'; color: #181b27; font-weight: 900; }
+.roleDetails li { position: relative; padding-left: 18px; color: var(--card-muted); font-size: .9rem; line-height: 1.6; }
+.roleDetails li::before { position: absolute; left: 0; top: .1em; content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--card-text); }
 .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
-.tags span { padding: 5px 9px; border: 1px solid rgba(24,27,39,.29); border-radius: 100px; background: rgba(255,255,255,.44); color: #181b27; font-size: .65rem; font-weight: 800; }
+.tags span { padding: 6px 10px; border: 1px solid var(--card-border); border-radius: 100px; background: rgba(255,255,255,.12); color: var(--card-text); font-size: .66rem; font-weight: 700; letter-spacing: .01em; }
 
 .platforms { display: grid; grid-template-columns: .7fr 1.3fr; gap: 18px 60px; margin: 84px 0; padding: 36px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .platformHeading h2 { margin-top: 12px; color: var(--text); font-size: 1.65rem; line-height: 1.1; letter-spacing: -.05em; }
@@ -30,7 +37,7 @@
 .platformNote { grid-column: 2; color: var(--text-subtle); font-size: .7rem; line-height: 1.55; }
 
 .reviewDemo { position: relative; padding: clamp(28px, 5vw, 54px); margin-bottom: 54px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 22px; }
-.demoBadge { position: absolute; right: 24px; top: 22px; padding: 6px 9px; border-radius: 100px; background: var(--card-accent-yellow); color: #181b27; font-size: .58rem; font-weight: 900; letter-spacing: .08em; }
+.demoBadge { position: absolute; right: 24px; top: 22px; padding: 6px 9px; border-radius: 100px; background: var(--card-accent-yellow); color: var(--card-text); font-size: .58rem; font-weight: 900; letter-spacing: .08em; }
 .demoGrid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: start; }
 .demoGrid h2 { max-width: 470px; margin-top: 14px; color: var(--text); font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.03; letter-spacing: -.06em; }
 .demoBody { padding-top: 15px; }
@@ -46,9 +53,12 @@
   .pageHeader { margin-bottom: 38px; }
   .pageHeader h1 { font-size: 1.875rem; }
   .roleCard { grid-template-columns: 1fr; }
-  .roleSide { border-right: 0; border-bottom: 1px solid rgba(24,27,39,.22); padding: 21px 22px; }
+  .roleCard:hover { transform: none; }
+  .roleSide { border-right: 0; border-bottom: 1px solid var(--card-border); padding: 24px 18px 24px 86px; }
   .roleLabel { margin-top: 23px; }
-  .roleCompany { font-size: 2.55rem; }
+  .roleIdentity { gap: 12px; }
+  .companyLogo { top: 70px; left: 16px; width: 54px; height: 54px; padding: 6px; }
+  .roleCompany { font-size: clamp(1.3rem, 5.2vw, 1.65rem); line-height: 1.12; letter-spacing: -.04em; }
   .roleDetails { padding: 22px; }
   .platforms { grid-template-columns: 1fr; gap: 22px; margin: 60px 0; }
   .platformNote { grid-column: 1; }
@@ -57,12 +67,15 @@
   .demoBody { padding-top: 0; }
   .nextLink { flex-direction: column; gap: 6px; }
 }
+@media (prefers-reduced-motion: reduce) { .roleCard, .companyLogo { transition: none; } .roleCard:hover, .roleCard:hover .companyLogo { transform: none; } }
 @media (max-width: 430px) { .platformNames { grid-template-columns: 1fr; } }
 .jumpNav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 23px; }
 .jumpNav a { padding: 7px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 30px; font-size: .78rem; font-weight: 750; }
 .roleCard { scroll-margin-top: 96px; }
 .super { background: var(--card-accent-lime); }.outlier { background: var(--card-accent-yellow); }
-.dates { display: inline-block; margin-top: 15px; padding: 5px 10px; border: 1px solid #181b274d; border-radius: 20px; font-size: .75rem; font-weight: 750; }
+.content { background: var(--card-accent-blue); }
+.dates { display: inline-block; margin-top: 15px; padding: 5px 10px; border: 1px solid var(--card-border); border-radius: 20px; font-size: .75rem; font-weight: 750; }
+.location { margin-top: 8px; font-size: .75rem; font-weight: 700; opacity: .72; }
 .projectLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 13px; margin-top: 20px; padding-top: 14px; border-top: 1px solid #181b2740; font-size: .78rem; }
 .projectLinks b { width: 100%; }.projectLinks a { text-decoration: underline; text-underline-offset: 3px; font-weight: 750; }
 .reviewDemo { margin-top: 60px; }.demoBadge { position: static; display: inline-block; margin-bottom: 20px; }

@@ -16,13 +16,18 @@ export default function Experience() {
       </nav>
     </header>
     <section className={styles.roleList} aria-label="Professional experience">
-      {ROLES.map((job, index) => <article id={job.company.split(' ')[0].toLowerCase()} className={`${styles.roleCard} ${styles[job.tone]}`} key={job.company}>
+      {ROLES.map(job => <article id={job.company.split(' ')[0].toLowerCase()} className={`${styles.roleCard} ${styles[job.tone]}`} key={job.company}>
         <div className={styles.roleSide}>
-          <span className={styles.roleNumber}>0{index + 1} / EXPERIENCE</span>
           <span className={styles.roleLabel}>{job.label}</span>
-          <h2 className={styles.roleCompany}>{job.company}</h2>
-          <div className={styles.roleName}>{job.role}</div>
-          <div className={styles.dates}>{job.dates}</div>
+          <div className={styles.roleIdentity}>
+            <div className={styles.roleIdentityText}>
+              <h2 className={styles.roleCompany}>{job.company}</h2>
+              <div className={styles.roleName}>{job.role}</div>
+              <div className={styles.dates}>{job.dates}</div>
+              <div className={styles.location}>{job.location || 'Remote'}</div>
+            </div>
+            <div className={styles.companyLogo}><img className={job.logoFit === 'mark' ? styles.markOnly : undefined} src={job.logo} alt={job.logoAlt} /></div>
+          </div>
         </div>
         <div className={styles.roleDetails}>
           <p className={styles.roleIntro}>{job.intro}</p>
@@ -34,24 +39,6 @@ export default function Experience() {
           </div>}
         </div>
       </article>)}
-    </section>
-    <section className={styles.reviewDemo}>
-      <div className={styles.demoBadge}>ILLUSTRATIVE EXAMPLE</div>
-      <div className={styles.demoGrid}>
-        <div><div className={styles.eyebrow}>HOW I REVIEW CODE</div><h2>Code review example</h2></div>
-        <div className={styles.demoBody}><p>This example shows how a binary-search loop can miss the final candidate.</p><p>For example, searching for 3 in [1, 3] can return −1 if the loop stops when the two bounds meet. The final candidate still needs checking.</p><p>I trace the bounds, test the counterexample, and explain the correction. This example is synthetic and independent of employer work.</p></div>
-      </div>
-      <pre className={styles.codeSample}><code>{`def search(values, target):
-    low, high = 0, len(values) - 1
-    while low <= high:
-        mid = (low + high) // 2
-        if values[mid] == target:
-            return mid
-        if values[mid] < target:
-            low = mid + 1
-        else:
-            high = mid - 1
-    return -1`}</code></pre>
     </section>
     <div className={styles.nextLink}><Link to="/projects">Explore selected projects ↗</Link><Link to="/contact">Contact me ↗</Link></div>
   </main>;

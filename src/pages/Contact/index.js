@@ -3,9 +3,9 @@ import styles from './Contact.module.css';
 import ContactForm from '../../components/ContactForm';
 
 const OPEN_TO = [
-  'AI code evaluation and RLHF work',
-  'Python and software engineering roles involving coding models or AI quality',
-  'Software engineering roles where algorithms, backend work, or applied AI are useful',
+  'Contract AI training projects with teams such as micro1',
+  'Software engineering and product development opportunities',
+  'Work involving algorithms, backend systems, or applied AI',
 ];
 
 const LINKS = [
@@ -28,6 +28,7 @@ const LINKS = [
     value: 'github.com/tasnimjubaier',
     href: 'https://github.com/tasnimjubaier',
     icon: GitHubIcon,
+    logo: '/images/logos/github.svg',
     display: 'tasnimjubaier',
   },
   {
@@ -35,6 +36,7 @@ const LINKS = [
     value: 'x.com/TasnimJubaier',
     href: 'https://x.com/TasnimJubaier',
     icon: XIcon,
+    logo: '/images/logos/x.svg',
     display: '@TasnimJubaier',
   },
   {
@@ -42,6 +44,7 @@ const LINKS = [
     value: 'codeforces.com/profile/psyre',
     href: 'https://codeforces.com/profile/psyre',
     icon: CodeIcon,
+    logo: '/images/logos/codeforces-transparent.png',
     display: 'psyre',
   },
   {
@@ -49,6 +52,7 @@ const LINKS = [
     value: 'leetcode.com/u/tasnimjubaier',
     href: 'https://leetcode.com/u/tasnimjubaier',
     icon: CodeIcon,
+    logo: '/images/logos/leetcode.svg',
     display: 'tasnimjubaier',
   },
 ];
@@ -61,7 +65,7 @@ export default function Contact() {
         <div className={styles.eyebrow}>CONTACT</div>
         <h1 className={styles.pageTitle}>Contact <em>me</em></h1>
         <p className={styles.pageText}>
-          I’m exploring opportunities in AI code evaluation and software engineering. I prefer remote work and am also open to hybrid and on-site roles.
+          I’m open to contract AI training projects and software engineering opportunities as I build products of my own. I prefer remote work and am also open to hybrid and on-site roles.
         </p>
       </div>
 
@@ -94,7 +98,7 @@ export default function Contact() {
                 rel="noreferrer"
                 className={styles.linkCard}
               >
-                <div className={styles.linkIcon}><Icon /></div>
+                <div className={styles.linkIcon}>{link.logo ? <img src={link.logo} alt={`${link.label} logo`} /> : <Icon />}</div>
                 <div className={styles.linkContent}>
                   <span className={styles.linkLabel}>{link.label}</span>
                   <span className={styles.linkValue}>{link.display}</span>

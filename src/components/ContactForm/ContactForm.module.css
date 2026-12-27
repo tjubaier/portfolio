@@ -12,7 +12,7 @@
 .field input:focus, .field textarea:focus, .actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .field input::placeholder, .field textarea::placeholder { color: var(--text-subtle); opacity: 1; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
-.actions button { padding: 12px 17px; display: inline-flex; align-items: center; gap: 15px; color: #181b27; background: var(--card-accent-lime); border: 1.5px solid #181b27; border-radius: 10px; box-shadow: 3px 3px 0 #181b27; font-size: .85rem; font-weight: 850; }
+.actions button { padding: 12px 17px; display: inline-flex; align-items: center; gap: 15px; color: var(--accent-fg); background: var(--accent); border: 1.5px solid var(--accent-shadow); border-radius: 10px; box-shadow: 3px 3px 0 var(--accent-shadow); font-size: .85rem; font-weight: 850; }
 .actions button:disabled { opacity: .65; cursor: wait; }
 .success { color: var(--text); font-size: .85rem; }
 .error { border-left: 3px solid var(--accent); padding-left: 12px; color: var(--text); font-size: .85rem; }

@@ -11,7 +11,7 @@ const MilestoneCard = React.memo(function MilestoneCard({ item, index }) {
   const category = CATEGORIES[item.category];
   return <article className={styles.card}>
     <div className={styles.art}>
-      <MilestoneArtwork category={item.category} variant={index} />
+      {item.logo ? <img className={`${styles.heroLogo} ${item.logoTone === 'dark' ? styles.heroLogoDark : ''} ${item.logoTone === 'light' ? styles.heroLogoLight : ''}`} src={item.logo} alt={item.logoAlt || ''} /> : <MilestoneArtwork category={item.category} variant={index} />}
       <span className={styles.artLabel}>{category.icon} &nbsp;{category.label}</span>
       <span className={styles.artYear}>{yearLabel(item)}</span>
     </div>
@@ -251,6 +251,7 @@ export default function FlowingTimeline() {
     </div>
     {showList ? <ol className={styles.list}>{MILESTONES.map((item, index) => <li key={index}>
       <span className={styles.listYear}>{yearLabel(item)}</span>
+      {item.logo && <span className={`${styles.listLogo} ${item.logoTone === 'dark' ? styles.listLogoDark : ''} ${item.logoTone === 'light' ? styles.listLogoLight : ''} ${item.logoTone === 'transparent' ? styles.listLogoTransparent : ''}`}><img src={item.logo} alt={item.logoAlt || ''} /></span>}
       <div><small style={{ color: `color-mix(in srgb, ${CATEGORIES[item.category].color} 35%, var(--text))` }}>{CATEGORIES[item.category].label}</small><h3>{item.title}</h3><p>{item.detail}</p></div>
     </li>)}</ol> : <div ref={runway} className={styles.runway}
       style={{ '--steps': MILESTONES.length - 1, '--stage-size': `${stageHeight}px` }}>
