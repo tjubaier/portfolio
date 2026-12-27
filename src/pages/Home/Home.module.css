@@ -46,14 +46,14 @@
 .pillar h3 { margin-bottom: 6px; font-size: 1.07rem; line-height: 1.2; letter-spacing: -.035em; }
 .pillar p { max-width: 670px; font-size: .79rem; line-height: 1.55; opacity: .84; }
 
-.currentChapter { position: relative; overflow: hidden; display: grid; grid-template-columns: 190px 1fr; gap: 35px; padding: clamp(28px, 5vw, 52px); margin: 0 0 78px; background: var(--text); color: var(--bg); border-radius: 24px 24px 24px 7px; }
+.currentChapter { position: relative; overflow: hidden; display: grid; grid-template-columns: 190px 1fr; gap: 35px; padding: clamp(28px, 5vw, 52px); margin: 0 0 78px; background: var(--feature-bg); color: var(--feature-text); border-radius: 24px 24px 24px 7px; }
 .currentKicker { color: var(--card-accent-lime); font-size: .67rem; font-weight: 900; letter-spacing: .11em; }
 .currentKicker span { display: block; margin-top: 15px; font-size: 1.6rem; }
 .currentBody { position: relative; z-index: 1; max-width: 720px; }
 .currentBody h2 { max-width: 620px; margin-bottom: 13px; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.02; letter-spacing: -.055em; }
-.currentBody p { max-width: 680px; color: color-mix(in srgb, var(--bg) 75%, transparent); font-size: .9rem; line-height: 1.7; }
+.currentBody p { max-width: 680px; color: var(--feature-muted); font-size: .9rem; line-height: 1.7; }
 .currentLink { display: inline-flex; gap: 10px; margin-top: 22px; color: var(--card-accent-lime); font-size: .78rem; font-weight: 850; text-decoration: underline; text-underline-offset: 4px; }
-.currentMark { position: absolute; right: 3%; top: 0; color: rgba(255,255,255,.055); font-size: 17rem; font-weight: 900; line-height: 1; }
+.currentMark { position: absolute; right: 3%; top: 0; color: var(--feature-mark); font-size: 17rem; font-weight: 900; line-height: 1; }
 
 .closing { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 0 0 50px; }
 .closing > p { color: var(--text-muted); font-size: .85rem; font-weight: 700; }

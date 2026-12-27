@@ -2,7 +2,7 @@
 .eyebrow { color: var(--accent); font-size: .68rem; font-weight: 900; letter-spacing: .14em; }
 .header { padding-bottom: 73px; border-bottom: 1px solid var(--border); }
 .introGrid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(35px, 8vw, 115px); margin-top: 21px; align-items: start; }
-.introGrid h1 { color: var(--text); font-size: clamp(3.4rem, 7vw, 5.7rem); line-height: .95; letter-spacing: -.075em; font-weight: 880; }
+.introGrid h1 { color: var(--text); font-size: 2.25rem; line-height: 1.08; letter-spacing: -.045em; font-weight: 700; }
 .introGrid h1 em { color: var(--accent); font-style: normal; }
 .bio { padding-top: 7px; }
 .bio p { margin-bottom: 14px; color: var(--text-muted); font-size: .98rem; line-height: 1.75; }
@@ -29,7 +29,7 @@
   .main { padding: 116px 18px 58px; }
   .header { padding-bottom: 48px; }
   .introGrid, .skillsSection { grid-template-columns: 1fr; gap: 24px; }
-  .introGrid h1 { font-size: clamp(3.4rem, 14vw, 5.3rem); }
+  .introGrid h1 { font-size: 1.875rem; }
   .education { grid-template-columns: 1fr auto; margin: 32px 0 58px; padding: 22px; }
   .eduYear { grid-column: 1 / -1; }
   .skillsSection { padding-bottom: 58px; }

@@ -27,6 +27,8 @@ function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    const themeColor = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor);
     localStorage.setItem('theme', theme);
   }, [theme]);
 

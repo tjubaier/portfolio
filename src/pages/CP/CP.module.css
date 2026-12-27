@@ -1,7 +1,7 @@
 .main { position: relative; z-index: 1; max-width: 1320px; margin: auto; padding: 132px clamp(20px, 5vw, 72px) 80px; }
 .header { max-width: 900px; margin-bottom: 65px; }
 .eyebrow { color: var(--accent); font-size: .68rem; font-weight: 900; letter-spacing: .14em; }
-.header h1 { margin: 16px 0; font-size: clamp(3.1rem, 7.5vw, 6.2rem); line-height: .96; letter-spacing: -.075em; font-weight: 880; }
+.header h1 { margin: 16px 0; font-size: 2.25rem; line-height: 1.08; letter-spacing: -.045em; font-weight: 700; }
 .header h1 em { color: var(--accent); font-style: normal; }
 .header p, .platformSection > p { max-width: 720px; color: var(--text-muted); font-size: 1.04rem; line-height: 1.7; }
 .platformSection { margin-top: 70px; padding-top: 42px; border-top: 1px solid var(--border); }
@@ -19,6 +19,7 @@
 .endLink { display: inline-block; margin-top: 35px; font-size: .85rem; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
 @media(max-width: 760px) {
   .main { padding-top: 105px; }
+  .header h1 { font-size: 1.875rem; }
   .platformGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media(max-width: 420px) { .platformGrid { grid-template-columns: 1fr; } }

@@ -1,7 +1,7 @@
 .main { position: relative; z-index: 1; max-width: 1200px; margin: auto; padding: 132px clamp(20px, 6vw, 84px) 80px; }
 .header { max-width: 840px; margin: 18px 0 32px; }
 .eyebrow { color: var(--accent); font-size: .68rem; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
-.header h1 { margin: 15px 0; font-size: clamp(3rem, 7vw, 5.7rem); line-height: .98; letter-spacing: -.07em; }
+.header h1 { margin: 15px 0; font-size: 2.25rem; line-height: 1.08; letter-spacing: -.045em; font-weight: 700; }
 .header p, .detailGrid p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; max-width: 720px; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .back { display: inline-block; color: var(--text); font-size: .85rem; font-weight: 800; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
@@ -17,4 +17,4 @@
 .detailGrid h2 { margin: 10px 0; font-size: 1.7rem; letter-spacing: -.05em; }
 .credit { margin-top: 30px; font-size: .8rem; color: var(--text-subtle); }
 .next { border-top: 1px solid var(--border); margin-top: 42px; padding-top: 22px; font-weight: 800; }
-@media(max-width: 680px) { .main { padding-top: 100px; } .grid, .detailGrid { grid-template-columns: 1fr; } .flowSteps { flex-direction: column; align-items: stretch; } .flowSteps > span { align-self: center; transform: rotate(90deg); } }
+@media(max-width: 680px) { .main { padding-top: 100px; } .header h1 { font-size: 1.875rem; } .grid, .detailGrid { grid-template-columns: 1fr; } .flowSteps { flex-direction: column; align-items: stretch; } .flowSteps > span { align-self: center; transform: rotate(90deg); } }

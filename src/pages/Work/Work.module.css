@@ -1,7 +1,7 @@
 .main { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 142px clamp(20px, 6vw, 84px) 80px; }
 .pageHeader { max-width: 810px; margin-bottom: 56px; }
 .eyebrow { color: var(--accent); font-size: .68rem; font-weight: 900; letter-spacing: .14em; }
-.pageHeader h1 { margin: 18px 0 18px; color: var(--text); font-size: clamp(3.7rem, 8vw, 6rem); line-height: .94; letter-spacing: -.075em; font-weight: 880; }
+.pageHeader h1 { margin: 18px 0 18px; color: var(--text); font-size: 2.25rem; line-height: 1.08; letter-spacing: -.045em; font-weight: 700; }
 .pageHeader h1 em { color: var(--accent); font-style: normal; }
 .pageHeader p { max-width: 660px; color: var(--text-muted); font-size: 1.06rem; line-height: 1.7; }
 .roleList { display: flex; flex-direction: column; gap: 22px; }
@@ -44,7 +44,7 @@
 @media (max-width: 720px) {
   .main { padding: 110px 18px 60px; }
   .pageHeader { margin-bottom: 38px; }
-  .pageHeader h1 { font-size: clamp(3.5rem, 14vw, 5.6rem); }
+  .pageHeader h1 { font-size: 1.875rem; }
   .roleCard { grid-template-columns: 1fr; }
   .roleSide { border-right: 0; border-bottom: 1px solid rgba(24,27,39,.22); padding: 21px 22px; }
   .roleLabel { margin-top: 23px; }
@@ -66,4 +66,4 @@
 .projectLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 13px; margin-top: 20px; padding-top: 14px; border-top: 1px solid #181b2740; font-size: .78rem; }
 .projectLinks b { width: 100%; }.projectLinks a { text-decoration: underline; text-underline-offset: 3px; font-weight: 750; }
 .reviewDemo { margin-top: 60px; }.demoBadge { position: static; display: inline-block; margin-bottom: 20px; }
-.codeSample { margin-top: 24px; padding: 20px; overflow-x: auto; border-radius: 13px; background: #181b27; color: #e8f3bc; font: .82rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.codeSample { margin-top: 24px; padding: 20px; overflow-x: auto; border-radius: 13px; background: var(--code-bg); color: #e8f3bc; font: .82rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
