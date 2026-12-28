@@ -11,6 +11,44 @@ import Achievements from './pages/CP';
 import { Projects, ProjectDetail } from './pages/Projects';
 import NotFound from './pages/NotFound';
 import { useLocation } from 'react-router-dom';
+import { projects } from './data/projects';
+import { getPost } from './data/blogPosts';
+
+
+const SITE_URL = 'https://tasnimjubaier.space';
+const PAGE_META = {
+  '/': ['Software Engineer, Applied AI & Product Builder', 'Tasnim Jubaier is a software engineer in Dhaka, Bangladesh, working across real-time systems, computer vision, applied AI, and product development.'],
+  '/about': ['About Tasnim Jubaier | Software Engineer', 'Learn about Tasnim Jubaier, a software engineer in Dhaka with experience in real-time communication, computer vision, and applied AI.'],
+  '/experience': ['Experience | Tasnim Jubaier', 'Software engineering experience across real-time communication, AI-assisted code evaluation, and product development.'],
+  '/work': ['Experience | Tasnim Jubaier', 'Software engineering experience across real-time communication, AI-assisted code evaluation, and product development.'],
+  '/projects': ['Projects | Tasnim Jubaier', 'Selected software projects in real-time communication, computer vision, game backends, and product engineering.'],
+  '/blog': ['Engineering & AI Writing | Tasnim Jubaier', 'Notes on software engineering, applied AI, algorithmic problem solving, and building useful products.'],
+  '/achievements': ['Achievements | Tasnim Jubaier', 'Competitive programming and mathematics achievements from Tasnim Jubaier.'],
+  '/cp': ['Achievements | Tasnim Jubaier', 'Competitive programming and mathematics achievements from Tasnim Jubaier.'],
+  '/contact': ['Contact | Tasnim Jubaier', 'Contact Tasnim Jubaier about software engineering, applied AI, and product development.'],
+};
+
+function RouteMetadata() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const projectMatch = pathname.match(/^\/projects\/([^/]+)\/?$/);
+    const postMatch = pathname.match(/^\/blog\/([^/]+)\/?$/);
+    const project = projectMatch && projects.find(item => item.slug === projectMatch[1]);
+    const post = postMatch && getPost(postMatch[1]);
+    const isMissing = pathname !== '/' && !PAGE_META[pathname] && !project && !post;
+    const title = project ? `${project.name} | Projects by Tasnim Jubaier` : post ? `${post.title} | Tasnim Jubaier` : isMissing ? 'Page not found | Tasnim Jubaier' : (PAGE_META[pathname] || PAGE_META['/'])[0];
+    const description = project ? project.summary : post ? post.excerpt : (PAGE_META[pathname] || PAGE_META['/'])[1];
+    document.title = title;
+    const setMeta = (selector, attribute, value) => document.querySelector(selector)?.setAttribute(attribute, value);
+    setMeta('meta[name="description"]', 'content', description);
+    setMeta('meta[property="og:title"]', 'content', title);
+    setMeta('meta[property="og:description"]', 'content', description);
+    setMeta('meta[property="og:url"]', 'content', `${SITE_URL}${pathname}`);
+    setMeta('link[rel="canonical"]', 'href', `${SITE_URL}${pathname}`);
+    setMeta('meta[name="robots"]', 'content', isMissing ? 'noindex,follow' : 'index,follow,max-image-preview:large');
+  }, [pathname]);
+  return null;
+}
 
 function RouteScroll() {
   const { pathname, hash } = useLocation();
@@ -40,6 +78,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <RouteMetadata />
       <RouteScroll />
       <Nav theme={theme} toggleTheme={toggleTheme} />
       <Routes>
