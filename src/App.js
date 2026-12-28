@@ -76,7 +76,12 @@ function App() {
     setTheme(prev => prev === 'dark' ? 'light' : 'dark');
   };
 
+  const preventImageDrag = event => {
+    if (event.target instanceof HTMLImageElement) event.preventDefault();
+  };
+
   return (
+    <div onDragStartCapture={preventImageDrag}>
     <BrowserRouter>
       <RouteMetadata />
       <RouteScroll />
@@ -97,6 +102,7 @@ function App() {
       </Routes>
       <SiteFooter />
     </BrowserRouter>
+    </div>
   );
 }
 
