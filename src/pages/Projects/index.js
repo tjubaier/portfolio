@@ -3,13 +3,14 @@ import { Link, useParams } from 'react-router-dom';
 import { projects, selectedProjects, universityProjects } from '../../data/projects';
 import ProjectCard from '../../components/ProjectCard';
 import styles from './Projects.module.css';
+import NotFound from '../NotFound';
 
 export function Projects() {
   return (
-    <main className={styles.main}>
+    <main className={`${styles.main} pageShell`}>
       <header className={styles.header}>
         <div className={styles.eyebrow}>SELECTED WORK</div>
-        <h1>Selected projects</h1>
+        <h1 className="pageTitle">Selected <em>projects</em></h1>
         <p>Projects across real-time communication, computer vision, game backends, recommendation systems, and University of Dhaka coursework.</p>
       </header>
 
@@ -47,12 +48,7 @@ export function ProjectDetail() {
   const { slug } = useParams();
   const project = projects.find(item => item.slug === slug);
   if (!project) {
-    return (
-      <main className={styles.main}>
-        <h1>Project not found</h1>
-        <Link className={styles.back} to="/projects">Back to projects</Link>
-      </main>
-    );
+    return <NotFound />;
   }
   const index = projects.indexOf(project);
   const next = projects[(index + 1) % projects.length];
@@ -65,18 +61,18 @@ export function ProjectDetail() {
   ].filter(Boolean);
 
   return (
-    <main className={styles.main}>
-      <Link className={styles.back} to={project.group === 'university' ? '/projects#university-projects' : '/projects'}>
-        ← All projects
-      </Link>
-
+    <main className={`${styles.main} pageShell`}>
       <header className={styles.header}>
         <div className={styles.eyebrow}>
           CASE STUDY · {project.group === 'university' ? 'UNIVERSITY OF DHAKA' : project.category}
         </div>
-        <h1>{project.name}</h1>
+        <h1 className="pageTitle">{project.name}</h1>
         <p>{project.summary}</p>
       </header>
+
+      <Link className={styles.back} to={project.group === 'university' ? '/projects#university-projects' : '/projects'}>
+        ← All projects
+      </Link>
 
       <div className={styles.tags}>
         {project.stack.map(tag => <span key={tag}>{tag}</span>)}

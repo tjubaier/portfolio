@@ -12,8 +12,9 @@ export default function Gallery() {
   const [lightbox, setLightbox] = useState(null);
 
   return (
-    <main className={styles.main}>
-      <h1 className={styles.pageTitle}>Gallery</h1>
+    <main className={`${styles.main} pageShell`}>
+      <div className="pageEyebrow">VISUAL WORK</div>
+      <h1 className="pageTitle">Gallery</h1>
       <p className={styles.subtitle}>A visual collection of things I've made and moments I've captured.</p>
 
       <div className={styles.grid}>

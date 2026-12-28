@@ -6,12 +6,13 @@ import { ROLES } from '../../data/experience';
 import ProjectCard from '../../components/ProjectCard';
 import { Signature } from '../../components/Brand';
 import ContactForm from '../../components/ContactForm';
+import { blogPosts } from '../../data/blogPosts';
 
 const PROOF = [
-  { value: '5×', label: 'BDMO regional champion', detail: '2012–2016', tone: 'lime', logo: '/images/logos/bangladesh-math-olympiad.png', logoAlt: 'Bangladesh Math Olympiad logo' },
-  { value: '1st', label: 'BDMO national champion', detail: '2015', tone: 'coral', logo: '/images/logos/bangladesh-math-olympiad.png', logoAlt: 'Bangladesh Math Olympiad logo' },
-  { value: '1871', label: 'Codeforces peak rating', detail: 'Expert · 979 solved', tone: 'blue', logo: '/images/logos/codeforces-transparent.png', logoAlt: 'Codeforces logo' },
-  { value: '#14', label: 'ICPC Dhaka Regional', detail: '2019 · DU_Crackplatoon', tone: 'yellow', logo: '/images/logos/icpc-dhaka-regional-transparent.png', logoAlt: 'ICPC regional logo' },
+  { value: '1871', label: 'Peak rating', title: 'Codeforces', detail: 'Expert · 979 solved', tone: 'blue', logo: '/images/logos/codeforces-transparent.png', logoAlt: 'Codeforces logo' },
+  { value: '#14', label: 'Dhaka Regional finish', title: 'ICPC', detail: '2019 · DU_Crackplatoon', tone: 'yellow', logo: '/images/logos/icpc-dhaka-regional-transparent.png', logoAlt: 'ICPC Dhaka Regional logo' },
+  { value: '2×', label: 'National winner', title: 'Bangladesh Math Olympiad', detail: 'BDMO', tone: 'coral', logo: '/images/logos/bangladesh-math-olympiad.png', logoAlt: 'Bangladesh Math Olympiad logo' },
+  { value: '5×', label: 'Regional champion', title: 'Bangladesh Math Olympiad', detail: 'BDMO', tone: 'lime', logo: '/images/logos/bangladesh-math-olympiad.png', logoAlt: 'Bangladesh Math Olympiad logo' },
 ];
 
 const ROLE_SUMMARIES = {
@@ -28,7 +29,7 @@ const FEATURED = ['smart-city-monitoring', 'commchat-calls', 'game-server']
   .map(slug => projects.find(project => project.slug === slug));
 
 export default function Home() {
-  return <main className={styles.main}>
+  return <main className={`${styles.main} pageShell`}>
     <section className={styles.hero}>
       <div className={styles.heroCopy}>
         <h1 className={styles.heroSignature}><span className={styles.visuallyHidden}>Tasnim Jubaier</span><Signature /></h1>
@@ -43,7 +44,7 @@ export default function Home() {
       <div className={styles.portraitStage}>
         <div className={styles.portraitShape} />
         <div className={styles.portraitFrame}>
-          <img className={styles.portrait} src="/images/profile/tasnim-jubaier-professional.png" alt="Tasnim Jubaier" />
+          <img className={styles.portrait} src="/images/profile/tasnim-jubaier-professional.webp" alt="Tasnim Jubaier" fetchPriority="high" />
         </div>
         <div className={styles.portraitNote}><span>Based in</span><b>Dhaka, Bangladesh</b></div>
         <span className={styles.portraitStar} aria-hidden="true">✳</span>
@@ -72,7 +73,7 @@ export default function Home() {
         <Link className={styles.underLink} to="/experience">View all experience ↗</Link>
       </div>
       <div className={styles.pillarGrid}>{ROLES.map((job, index) => <article key={job.company} className={`${styles.pillar} ${styles[PILLAR_TONES[index % PILLAR_TONES.length]]}`}>
-        <span className={styles.pillarLogo}><img className={job.logoFit === 'mark' ? styles.markOnly : undefined} src={job.logo} alt={job.logoAlt} /></span>
+        <span className={styles.pillarLogo}><img className={job.logoFit === 'mark' ? styles.markOnly : undefined} src={job.logo} alt={job.logoAlt} loading="lazy" /></span>
         <div className={styles.pillarContent}>
           <h3>{job.company} · {job.role}</h3><small>{job.dates}</small><p>{ROLE_SUMMARIES[job.company]}</p>
         </div>
@@ -94,10 +95,28 @@ export default function Home() {
         <h2 id="proof-title">Selected achievements</h2>
       </div>
       <div className={styles.proofGrid}>{PROOF.map(item => <article className={`${styles.proofCard} ${styles[item.tone]}`} key={item.label}>
-        {item.logo && <span className={`${styles.proofLogo} ${item.logo.includes('bangladesh-math-olympiad') ? styles.bdmoLogo : ''}`}><img src={item.logo} alt={item.logoAlt} /></span>}
-        <div className={styles.proofContent}><strong>{item.value}</strong><span>{item.label}</span><small>{item.detail}</small></div>
+        <div className={styles.proofTop}><span className={`${styles.proofLogo} ${item.logo.includes('bangladesh-math-olympiad') ? styles.bdmoLogo : ''}`}><img src={item.logo} alt={item.logoAlt} loading="lazy" /></span><span className={styles.proofTitle}>{item.title}</span></div>
+        <div className={styles.proofMetric}><strong>{item.value}</strong><span>{item.label}</span></div>
+        <small className={styles.proofDetail}>{item.detail}</small>
       </article>)}</div>
       <Link className={styles.underLink} to="/achievements">View achievement timeline ↗</Link>
+    </section>
+
+    <section className={styles.writing} aria-labelledby="writing-title">
+      <div className={styles.writingIntro}>
+        <div className={styles.eyebrow}>NOTES FROM THE WORK</div>
+        <h2 id="writing-title">Ideas worth sharing.</h2>
+        <p>Writing on engineering, applied AI, and building useful products.</p>
+        <Link className={styles.underLink} to="/blog">Visit the blog ↗</Link>
+      </div>
+      <div className={styles.writingList}>
+        {blogPosts.slice(0, 2).map(post => <Link className={styles.writingCard} to={`/blog/${post.slug}`} key={post.slug}>
+          <span className={styles.writingTag}>{post.category}</span>
+          <h3>{post.title}</h3>
+          <p>{post.excerpt}</p>
+          <span className={styles.writingRead}>Read article ↗</span>
+        </Link>)}
+      </div>
     </section>
 
     <div className={styles.contactSection}><ContactForm /></div>

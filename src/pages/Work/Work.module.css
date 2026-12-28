@@ -1,8 +1,6 @@
-.main { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 142px clamp(20px, 6vw, 84px) 80px; }
+.main { position: relative; z-index: 1; padding-bottom: 80px; }
 .pageHeader { max-width: 810px; margin-bottom: 56px; }
 .eyebrow { color: var(--accent); font-size: .68rem; font-weight: 900; letter-spacing: .14em; }
-.pageHeader h1 { margin: 18px 0 18px; color: var(--text); font-size: 2.25rem; line-height: 1.08; letter-spacing: -.045em; font-weight: 700; }
-.pageHeader h1 em { color: var(--accent); font-style: normal; }
 .pageHeader p { max-width: 660px; color: var(--text-muted); font-size: 1.06rem; line-height: 1.7; }
 .roleList { display: flex; flex-direction: column; gap: 26px; }
 .roleCard { position: relative; display: grid; grid-template-columns: minmax(270px, .72fr) minmax(0, 1.45fr); overflow: hidden; border: 1px solid var(--card-border); border-radius: 25px; color: var(--card-text); box-shadow: var(--card-shadow); transition: transform .25s ease, box-shadow .25s ease; }
@@ -49,9 +47,8 @@
 .nextLink a { color: var(--text); font-weight: 850; }
 .nextLink b { color: var(--accent); padding-left: 9px; }
 @media (max-width: 720px) {
-  .main { padding: 110px 18px 60px; }
+  .main { padding-bottom: 60px; }
   .pageHeader { margin-bottom: 38px; }
-  .pageHeader h1 { font-size: 1.875rem; }
   .roleCard { grid-template-columns: 1fr; }
   .roleCard:hover { transform: none; }
   .roleSide { border-right: 0; border-bottom: 1px solid var(--card-border); padding: 24px 18px 24px 86px; }
@@ -76,7 +73,7 @@
 .content { background: var(--card-accent-blue); }
 .dates { display: inline-block; margin-top: 15px; padding: 5px 10px; border: 1px solid var(--card-border); border-radius: 20px; font-size: .75rem; font-weight: 750; }
 .location { margin-top: 8px; font-size: .75rem; font-weight: 700; opacity: .72; }
-.projectLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 13px; margin-top: 20px; padding-top: 14px; border-top: 1px solid #181b2740; font-size: .78rem; }
+.projectLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 13px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); font-size: .78rem; }
 .projectLinks b { width: 100%; }.projectLinks a { text-decoration: underline; text-underline-offset: 3px; font-weight: 750; }
 .reviewDemo { margin-top: 60px; }.demoBadge { position: static; display: inline-block; margin-bottom: 20px; }
-.codeSample { margin-top: 24px; padding: 20px; overflow-x: auto; border-radius: 13px; background: var(--code-bg); color: #e8f3bc; font: .82rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.codeSample { margin-top: 24px; padding: 20px; overflow-x: auto; border-radius: 13px; background: var(--code-bg); color: var(--accent); font: .82rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }

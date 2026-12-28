@@ -11,7 +11,7 @@ const MilestoneCard = React.memo(function MilestoneCard({ item, index }) {
   const category = CATEGORIES[item.category];
   return <article className={styles.card}>
     <div className={styles.art}>
-      {item.logo ? <img className={`${styles.heroLogo} ${item.logoTone === 'dark' ? styles.heroLogoDark : ''} ${item.logoTone === 'light' ? styles.heroLogoLight : ''}`} src={item.logo} alt={item.logoAlt || ''} /> : <MilestoneArtwork category={item.category} variant={index} />}
+      {item.logo ? <img className={`${styles.heroLogo} ${item.logoTone === 'dark' ? styles.heroLogoDark : ''} ${item.logoTone === 'light' ? styles.heroLogoLight : ''}`} src={item.logo} alt={item.logoAlt || ''} loading="lazy" /> : <MilestoneArtwork category={item.category} variant={index} />}
       <span className={styles.artLabel}>{category.icon} &nbsp;{category.label}</span>
       <span className={styles.artYear}>{yearLabel(item)}</span>
     </div>
@@ -127,7 +127,6 @@ export default function FlowingTimeline() {
   const [stageHeight, setStageHeight] = useState(590);
   const [previous, setPrevious] = useState(null);
   const [direction, setDirection] = useState(1);
-  const [list, setList] = useState(false);
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const touch = useRef(null);
   const region = useRef(null);
@@ -168,9 +167,11 @@ export default function FlowingTimeline() {
     setPosition(bounded);
   }, []);
 
-  const showList = reduced || list;
+  const heading = <div className={styles.heading}>
+    <div><div className={styles.kicker}>EXPLORE THE YEARS</div><h2 id="timeline-title">Achievement timeline</h2></div>
+  </div>;
   useEffect(() => {
-    if (showList || !runway.current || !stage.current) return undefined;
+    if (!runway.current || !stage.current) return undefined;
     const track = runway.current;
     const panel = stage.current;
     let frame = 0;
@@ -183,7 +184,8 @@ export default function FlowingTimeline() {
       const travel = track.offsetHeight - panel.offsetHeight;
       if (travel <= 0) return;
       const top = parseFloat(window.getComputedStyle(panel).top) || 84;
-      target = clamp((top - track.getBoundingClientRect().top) / travel * (MILESTONES.length - 1));
+      const startLead = Math.min(160, window.innerHeight * .18);
+      target = clamp((top + startLead - track.getBoundingClientRect().top) / (travel + startLead) * (MILESTONES.length - 1));
     };
     const draw = time => {
       frame = 0;
@@ -213,7 +215,7 @@ export default function FlowingTimeline() {
       window.removeEventListener('resize', schedule);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [showList, applyPosition]);
+  }, [applyPosition]);
 
   const select = useCallback(index => {
     const next = clamp(index);
@@ -225,13 +227,14 @@ export default function FlowingTimeline() {
       return;
     }
     const top = parseFloat(window.getComputedStyle(panel).top) || 84;
-    const destination = window.scrollY + track.getBoundingClientRect().top - top
-      + travel * next / (MILESTONES.length - 1);
+    const startLead = Math.min(160, window.innerHeight * .18);
+    const destination = window.scrollY + track.getBoundingClientRect().top - top - startLead
+      + (travel + startLead) * next / (MILESTONES.length - 1);
     window.scrollTo({ top: destination, behavior: 'smooth' });
   }, [applyPosition]);
 
   const onKeyDown = event => {
-    if (list || reduced || event.target.closest('button[aria-pressed]')) return;
+    if (reduced || event.target.closest('button[aria-pressed]')) return;
     let next;
     if (event.key === 'ArrowRight') next = active + 1;
     else if (event.key === 'ArrowLeft') next = active - 1;
@@ -245,17 +248,10 @@ export default function FlowingTimeline() {
     }
   };
   return <section ref={region} className={styles.section} aria-labelledby="timeline-title" onKeyDown={onKeyDown}>
-    <div className={styles.heading}>
-      <div><div className={styles.kicker}>EXPLORE THE YEARS</div><h2 id="timeline-title">Achievement timeline</h2></div>
-      {!reduced && <button type="button" className={styles.toggle} onClick={() => setList(!list)} aria-pressed={list}>{list ? 'Show timeline' : 'Read as list'}</button>}
-    </div>
-    {showList ? <ol className={styles.list}>{MILESTONES.map((item, index) => <li key={index}>
-      <span className={styles.listYear}>{yearLabel(item)}</span>
-      {item.logo && <span className={`${styles.listLogo} ${item.logoTone === 'dark' ? styles.listLogoDark : ''} ${item.logoTone === 'light' ? styles.listLogoLight : ''} ${item.logoTone === 'transparent' ? styles.listLogoTransparent : ''}`}><img src={item.logo} alt={item.logoAlt || ''} /></span>}
-      <div><small style={{ color: `color-mix(in srgb, ${CATEGORIES[item.category].color} 35%, var(--text))` }}>{CATEGORIES[item.category].label}</small><h3>{item.title}</h3><p>{item.detail}</p></div>
-    </li>)}</ol> : <div ref={runway} className={styles.runway}
+    <div ref={runway} className={styles.runway}
       style={{ '--steps': MILESTONES.length - 1, '--stage-size': `${stageHeight}px` }}>
       <div ref={stage} className={styles.stage}>
+      {heading}
       <Rail active={active} position={position} select={select} />
       <div className={styles.cardArea}
         onTouchStart={event => { touch.current = event.touches[0].clientX; }}
@@ -265,7 +261,7 @@ export default function FlowingTimeline() {
           if (Math.abs(dx) > 55) select(active - Math.sign(dx));
           touch.current = null;
         }}>
-        {previous !== null && <div className={styles.exiting} aria-hidden="true"><MilestoneCard item={MILESTONES[previous]} index={previous} /></div>}
+        {previous !== null && <div className={styles.exiting} style={{ '--direction': direction }} aria-hidden="true"><MilestoneCard item={MILESTONES[previous]} index={previous} /></div>}
         <div key={active} className={styles.entering} style={{ '--direction': direction }} aria-live="polite" aria-atomic="true">
           <MilestoneCard item={MILESTONES[active]} index={active} />
         </div>
@@ -280,6 +276,6 @@ export default function FlowingTimeline() {
       </div>
       <p className={styles.hint}>Scroll to explore, or select a year.</p>
       </div>
-    </div>}
+    </div>
   </section>;
 }

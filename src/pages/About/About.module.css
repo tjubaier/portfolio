@@ -1,9 +1,8 @@
-.main { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 148px clamp(20px, 6vw, 84px) 78px; }
+.main { position: relative; z-index: 1; padding-bottom: 78px; }
 .eyebrow { color: var(--accent); font-size: .68rem; font-weight: 900; letter-spacing: .14em; }
 .subEyebrow { color: var(--accent); font-size: .64rem; font-weight: 900; letter-spacing: .13em; margin-bottom: 12px; }
 .header { padding-bottom: 64px; border-bottom: 1px solid var(--border); }
-.introGrid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(35px, 8vw, 115px); margin-top: 21px; align-items: start; }
-.introGrid h1 { color: var(--text); font-size: 2.25rem; line-height: 1.08; letter-spacing: -.045em; font-weight: 700; }
+.introGrid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(35px, 8vw, 115px); margin-top: 0; align-items: start; }
 .introGrid h1 em, .skillsHeader h2 em { color: var(--accent); font-style: normal; }
 .bio { padding-top: 7px; }
 .bio p { margin-bottom: 14px; color: var(--text-muted); font-size: .98rem; line-height: 1.75; }
@@ -67,10 +66,9 @@
 .nextLinks span { color: var(--accent); padding-left: 7px; }
 
 @media (max-width: 780px) {
-  .main { padding: 116px 18px 58px; }
+  .main { padding-bottom: 58px; }
   .header { padding-bottom: 44px; }
   .introGrid, .skillsBento, .eduProjectGrid { grid-template-columns: 1fr; gap: 18px; }
-  .introGrid h1 { font-size: 1.875rem; }
   .skillsSection, .educationSection { padding: 48px 0; }
   .education { grid-template-columns: 70px minmax(0, 1fr); gap: 16px; padding: 22px; }
   .eduMark { width: 64px; height: 80px; }

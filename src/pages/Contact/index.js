@@ -25,11 +25,11 @@ const LINKS = [
   },
   {
     label: 'GitHub',
-    value: 'github.com/tasnimjubaier',
-    href: 'https://github.com/tasnimjubaier',
+    value: 'github.com/tjubaier',
+    href: 'https://github.com/tjubaier',
     icon: GitHubIcon,
     logo: '/images/logos/github.svg',
-    display: 'tasnimjubaier',
+    display: 'tjubaier',
   },
   {
     label: 'Twitter / X',
@@ -59,11 +59,11 @@ const LINKS = [
 
 export default function Contact() {
   return (
-    <main className={styles.main}>
+    <main className={`${styles.main} pageShell`}>
 
       <div className={styles.intro}>
         <div className={styles.eyebrow}>CONTACT</div>
-        <h1 className={styles.pageTitle}>Contact <em>me</em></h1>
+        <h1 className="pageTitle">Contact <em>me</em></h1>
         <p className={styles.pageText}>
           I’m open to contract AI training projects and software engineering opportunities as I build products of my own. I prefer remote work and am also open to hybrid and on-site roles.
         </p>
@@ -98,7 +98,7 @@ export default function Contact() {
                 rel="noreferrer"
                 className={styles.linkCard}
               >
-                <div className={styles.linkIcon}>{link.logo ? <img src={link.logo} alt={`${link.label} logo`} /> : <Icon />}</div>
+                <div className={`${styles.linkIcon} ${link.label === 'Codeforces' ? styles.monochromeLogo : ''}`}>{link.logo ? <img src={link.logo} alt={`${link.label} logo`} /> : <Icon />}</div>
                 <div className={styles.linkContent}>
                   <span className={styles.linkLabel}>{link.label}</span>
                   <span className={styles.linkValue}>{link.display}</span>

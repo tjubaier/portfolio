@@ -70,11 +70,11 @@ const COURSEWORK = [
 
 export default function About() {
   return (
-    <main className={styles.main}>
+    <main className={`${styles.main} pageShell`}>
       <header className={styles.header}>
         <div className={styles.eyebrow}>ABOUT ME</div>
         <div className={styles.introGrid}>
-          <div><h1>About <em>me</em></h1></div>
+          <div><h1 className="pageTitle">About <em>me</em></h1></div>
           <div className={styles.bio}>
             <p>I’m <strong>Tasnim Jubaier</strong>, a software engineer based in Dhaka, Bangladesh, building toward useful products with software and AI.</p>
             <p>My background in <strong>mathematics Olympiads</strong> and <strong>competitive programming</strong> led me to study Computer Science at the <strong>University of Dhaka</strong>.</p>
@@ -110,7 +110,7 @@ export default function About() {
 
       <section className={styles.educationSection} aria-labelledby="education-title">
         <div className={styles.education}>
-          <span className={styles.eduMark}><img src="/images/logos/university-of-dhaka-crest.png" alt="University of Dhaka logo" /></span>
+          <span className={styles.eduMark}><img src="/images/logos/university-of-dhaka-crest.png" alt="University of Dhaka logo" loading="lazy" /></span>
           <div className={styles.eduContent}>
             <div className={styles.eyebrow}>EDUCATION</div>
             <h2 id="education-title">University of Dhaka</h2>

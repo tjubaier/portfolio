@@ -7,6 +7,7 @@ const ITEMS = [
   { path: '/', label: 'Home' },
   { path: '/experience', label: 'Experience' },
   { path: '/projects', label: 'Projects' },
+  { path: '/blog', label: 'Blog' },
   { path: '/achievements', label: 'Achievements' },
   { path: '/about', label: 'About' },
   { path: '/contact', label: 'Contact' }

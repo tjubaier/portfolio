@@ -5,10 +5,10 @@ import styles from './Work.module.css';
 import { ROLES } from '../../data/experience';
 
 export default function Experience() {
-  return <main className={styles.main}>
+  return <main className={`${styles.main} pageShell`}>
     <header className={styles.pageHeader}>
       <div className={styles.eyebrow}>PROFESSIONAL EXPERIENCE</div>
-      <h1>Professional <em>experience</em></h1>
+      <h1 className="pageTitle">Professional <em>experience</em></h1>
       <p>My experience includes software engineering, AI code evaluation, and coordinating product development and deployment.</p>
       <nav className={styles.jumpNav} aria-label="Experience sections">
         {ROLES.map(job => <a key={job.company} href={`#${job.company.split(' ')[0].toLowerCase()}`}>{job.company.split(' ')[0]} ↓</a>)}
@@ -26,7 +26,7 @@ export default function Experience() {
               <div className={styles.dates}>{job.dates}</div>
               <div className={styles.location}>{job.location || 'Remote'}</div>
             </div>
-            <div className={styles.companyLogo}><img className={job.logoFit === 'mark' ? styles.markOnly : undefined} src={job.logo} alt={job.logoAlt} /></div>
+            <div className={styles.companyLogo}><img className={job.logoFit === 'mark' ? styles.markOnly : undefined} src={job.logo} alt={job.logoAlt} loading="lazy" /></div>
           </div>
         </div>
         <div className={styles.roleDetails}>

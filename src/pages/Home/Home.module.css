@@ -1,5 +1,5 @@
-.main { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 76px clamp(20px, 5vw, 72px) 34px; }
-.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(330px, .9fr); align-items: center; gap: clamp(36px, 7vw, 100px); min-height: 640px; padding: 56px 0 64px; }
+.main { position: relative; z-index: 1; padding-bottom: 34px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(330px, .9fr); align-items: start; gap: clamp(36px, 7vw, 100px); min-height: 640px; padding: 21px 0 64px; }
 .heroCopy { max-width: 750px; }
 .eyebrow { color: var(--accent); font-size: .68rem; line-height: 1.4; font-weight: 900; letter-spacing: .14em; }
 .heroCopy > .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 25px; }
@@ -16,7 +16,7 @@
 .heroFootnote { margin-top: 35px; color: var(--text-muted); font-size: .76rem; }
 .heroFootnote span { display: block; margin-bottom: 4px; color: var(--text-subtle); font-size: .64rem; font-weight: 850; letter-spacing: .11em; text-transform: uppercase; }
 
-.portraitStage { position: relative; width: min(100%, 430px); justify-self: end; aspect-ratio: .95; }
+.portraitStage { position: relative; width: min(100%, 430px); justify-self: end; align-self: center; aspect-ratio: .95; }
 .portraitShape { position: absolute; inset: 7% 5% 11% 8%; background: var(--card-accent-blue); border: 2px solid var(--card-border); border-radius: 48% 46% 24px 22px; transform: rotate(4deg); box-shadow: 10px 11px 0 var(--card-border); }
 .portraitFrame { position: absolute; z-index: 1; inset: 6% 15% 14% 5%; overflow: hidden; border: 2px solid var(--card-border); border-radius: 46% 46% 18px 18px; }
 .portrait { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 24%; transform: scale(1.3); filter: saturate(.92); }
@@ -30,15 +30,17 @@
 .sectionIntro h2, .throughlineHeader h2 { margin-top: 15px; color: var(--text); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 850; line-height: 1.02; letter-spacing: -.06em; }
 .sectionIntro h2 span, .throughlineHeader h2 span { color: var(--text-muted); }
 .proofGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.proofCard { min-height: 136px; display: flex; align-items: center; gap: 14px; padding: 17px 18px; color: var(--card-text); border: 1px solid var(--card-border); border-radius: 19px; box-shadow: var(--card-shadow); }
-.proofLogo { width: 58px; height: 58px; flex: 0 0 58px; display: grid; place-items: center; overflow: hidden; padding: 7px; border: 1px solid var(--card-border); border-radius: 50%; background: var(--logo-surface); }
-.proofLogo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.proofCard { min-height: 148px; display: flex; flex-direction: column; padding: 16px 18px 15px 24px; color: var(--card-text); border: 1px solid var(--card-border); border-radius: 17px; box-shadow: var(--card-shadow); }
+.proofTop { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.proofLogo { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; overflow: hidden; padding: 4px; border: 1px solid var(--card-border); border-radius: 10px; background: var(--logo-surface); }
+.proofLogo img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
 .bdmoLogo { padding: 0; border-color: #1760a6; background: #1760a6; }
-.bdmoLogo img { object-fit: cover; }
-.proofContent { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
-.proofCard strong { font-size: clamp(2.2rem, 4vw, 3rem); line-height: .95; letter-spacing: -.08em; }
-.proofCard > .proofContent > span { margin-top: 8px; font-size: .77rem; line-height: 1.2; font-weight: 850; }
-.proofCard small { margin-top: 5px; font-size: .64rem; font-weight: 700; opacity: .72; }
+.bdmoLogo img { width: 100%; height: 100%; object-fit: cover; }
+.proofTitle { min-width: 0; font-size: .92rem; font-weight: 850; line-height: 1.18; letter-spacing: -.025em; }
+.proofMetric { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: baseline; gap: 10px; margin-top: auto; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--card-text) 15%, transparent); }
+.proofMetric strong { font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: .92; letter-spacing: -.08em; }
+.proofMetric span { font-size: .76rem; line-height: 1.25; font-weight: 850; }
+.proofDetail { display: block; margin-top: 6px; font-size: .64rem; line-height: 1.3; font-weight: 700; opacity: .72; }
 .lime { background: var(--card-accent-lime); }.coral { background: var(--card-accent-coral); }.blue { background: var(--card-accent-blue); }.yellow { background: var(--card-accent-yellow); }
 .underLink { grid-column: 2; justify-self: start; margin-top: -2px; color: var(--text); font-size: .77rem; font-weight: 800; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .underLink span { margin-left: 6px; color: var(--accent); }
@@ -81,19 +83,20 @@
   .throughline { grid-template-columns: 1fr; gap: 30px; }
 }
 @media (max-width: 650px) {
-  .main { padding: 78px 18px 26px; }
-  .hero { display: flex; flex-direction: column; align-items: stretch; gap: 25px; padding: 62px 0 52px; }
+  .main { padding-bottom: 26px; }
+  .hero { display: flex; flex-direction: column; align-items: stretch; gap: 25px; padding: 21px 0 52px; }
   .heroTitle { font-size: clamp(3.35rem, 14vw, 5.4rem); }
   .heroIntro { font-size: .98rem; }
   .heroFootnote { margin-top: 24px; }
   .portraitStage { width: min(85%, 340px); align-self: center; }
   .proof, .throughline { padding: 54px 0 58px; }
   .proofGrid { gap: 10px; }
-  .proofCard { min-height: 126px; gap: 10px; padding: 14px 12px; }
-  .proofLogo { width: 48px; height: 48px; flex-basis: 48px; padding: 5px; }
-.proofCard strong { font-size: 2.35rem; }
-  .proofCard > .proofContent > span { font-size: .72rem; }
-  .proofCard small { font-size: .59rem; }
+  .proofCard { min-height: 142px; padding: 14px 14px 13px 20px; }
+  .proofLogo { width: 32px; height: 32px; flex-basis: 32px; }
+  .proofMetric { grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: 7px; }
+  .proofMetric strong { font-size: 1.9rem; }
+  .proofMetric span { font-size: .72rem; }
+  .proofDetail { font-size: .59rem; }
   .currentChapter { grid-template-columns: 1fr; gap: 22px; padding: 38px 0 42px; margin-bottom: 56px; }
   .currentTopics { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
   .closing { align-items: flex-start; flex-direction: column; padding-bottom: 40px; }
@@ -117,3 +120,17 @@
 .heroRole { display: flex; align-items: center; gap: 10px; margin-bottom: 23px; color: var(--accent); font-size: .68rem; line-height: 1.4; font-weight: 900; letter-spacing: .14em; }
 
 .contactSection { padding: 12px 0 48px; }
+
+.writing { display: grid; grid-template-columns: minmax(220px, .72fr) minmax(0, 1.5fr); gap: clamp(28px, 5vw, 76px); padding: 68px 0 76px; border-top: 1px solid var(--border); }
+.writingIntro h2 { margin-top: 15px; color: var(--text); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 850; line-height: 1.02; letter-spacing: -.06em; }
+.writingIntro > p { margin-top: 14px; color: var(--text-muted); font-size: .89rem; line-height: 1.65; }
+.writingIntro .underLink { display: inline-block; margin-top: 22px; }
+.writingList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.writingCard { min-height: 240px; display: flex; flex-direction: column; align-items: flex-start; padding: 20px; border: 1px solid var(--border); border-radius: 15px 15px 15px 4px; background: var(--surface); transition: transform .18s ease, border-color .18s ease; }
+.writingCard:hover { transform: translateY(-3px); border-color: var(--accent); }
+.writingTag { padding: 4px 8px; border-radius: 999px; color: var(--tag-text); background: var(--tag-bg); font-size: .62rem; font-weight: 850; }
+.writingCard h3 { margin: 22px 0 9px; color: var(--text); font-size: 1.22rem; line-height: 1.1; letter-spacing: -.045em; }
+.writingCard p { color: var(--text-muted); font-size: .77rem; line-height: 1.55; }
+.writingRead { margin-top: auto; padding-top: 18px; color: var(--text); font-size: .7rem; font-weight: 850; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (max-width: 900px) { .writing { grid-template-columns: 1fr; gap: 26px; } }
+@media (max-width: 650px) { .writing { padding: 52px 0 58px; } .writingList { grid-template-columns: 1fr; } .writingCard { min-height: 210px; } }

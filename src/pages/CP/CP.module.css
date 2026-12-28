@@ -1,29 +1,37 @@
-.main { position: relative; z-index: 1; max-width: 1320px; margin: auto; padding: 132px clamp(20px, 5vw, 72px) 80px; }
+.main { position: relative; z-index: 1; padding-bottom: 80px; }
 .header { max-width: 900px; margin-bottom: 65px; }
 .eyebrow { color: var(--accent); font-size: .68rem; font-weight: 900; letter-spacing: .14em; }
-.header h1 { margin: 16px 0; font-size: 2.25rem; line-height: 1.08; letter-spacing: -.045em; font-weight: 700; }
-.header h1 em { color: var(--accent); font-style: normal; }
 .header p, .platformSection > p { max-width: 720px; color: var(--text-muted); font-size: 1.04rem; line-height: 1.7; }
 .platformSection { margin-top: 70px; padding-top: 42px; border-top: 1px solid var(--border); }
 .platformSection h2 { margin-top: 10px; font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.05; letter-spacing: -.06em; }
 .platformSection > p { margin-top: 10px; }
-.platformGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; align-items: stretch; }
+.platformGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; align-items: stretch; }
 .blue { background: var(--card-accent-blue); }.yellow { background: var(--card-accent-yellow); }.coral { background: var(--card-accent-coral); }.lime { background: var(--card-accent-lime); }
-.platformCard { min-height: 220px; display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--card-border); border-radius: 20px; box-shadow: var(--card-shadow); color: var(--card-text); transition: transform .2s ease, box-shadow .2s ease; }
+.platformCard { min-height: 166px; display: flex; flex-direction: column; padding: 15px; border: 1px solid var(--card-border); border-radius: 17px; box-shadow: var(--card-shadow); color: var(--card-text); transition: transform .2s ease, box-shadow .2s ease; }
 .platformCard:hover { transform: translateY(-3px); box-shadow: var(--card-shadow-hover); }
-.platformTop { display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: center; gap: 10px; font-size: .75rem; }
-.platformTop h3 { font-size: .95rem; line-height: 1.2; }.platformTop a { grid-column: 2; margin-top: -7px; font-size: .68rem; text-decoration: underline; text-underline-offset: 3px; }
-.platformCard strong, .platformCard span, .platformCard small { display: block; }
-.platformCard strong { margin: auto 0 5px; padding-top: 22px; font-size: clamp(1.7rem, 3vw, 2.6rem); letter-spacing: -.07em; line-height: 1; }
-.platformCard span { font-size: .8rem; font-weight: 750; }.platformCard small { font-size: .72rem; margin-top: 7px; }
+.platformTop { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.platformTop h3 { min-width: 0; font-size: .87rem; line-height: 1.2; letter-spacing: -.025em; }
+.platformTop a { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; margin-left: auto; padding: 5px 7px; border: 1px solid color-mix(in srgb, var(--card-text) 18%, transparent); border-radius: 999px; font-size: .6rem; font-weight: 800; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+.platformTop a:hover { background: color-mix(in srgb, var(--card-text) 8%, transparent); transform: translateY(-1px); }
+.platformTop a span { font-size: .8rem; }
+.platformMetrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 7px; margin: auto 0 0; padding-top: 20px; }
+.platformMetrics > div { min-width: 0; padding: 8px 9px; border: 1px solid color-mix(in srgb, var(--card-text) 13%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--logo-surface) 45%, transparent); }
+.platformMetrics dt { margin-bottom: 4px; font-size: .58rem; line-height: 1.2; font-weight: 750; opacity: .72; }
+.platformMetrics dd { margin: 0; font-size: clamp(.95rem, 1.6vw, 1.25rem); font-weight: 850; letter-spacing: -.045em; line-height: 1.1; overflow-wrap: anywhere; }
 .platformSection .note { margin-top: 20px; color: var(--text-subtle); font-size: .76rem; }
 .endLink { display: inline-block; margin-top: 35px; font-size: .85rem; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
 @media(max-width: 760px) {
-  .main { padding-top: 105px; }
-  .header h1 { font-size: 1.875rem; }
+  .platformGrid { gap: 12px; }
   .platformGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .platformCard { min-height: 160px; padding: 14px; }
+  .platformTop { gap: 10px; }
+  .platformTop a { padding: 7px 9px; }
 }
-@media(max-width: 420px) { .platformGrid { grid-template-columns: 1fr; } }
+@media(max-width: 520px) {
+  .platformGrid { grid-template-columns: 1fr; }
+  .platformCard { min-height: 150px; }
+}
 
-.platformLogo { width: 46px; height: 46px; display: grid; place-items: center; padding: 6px; border: 1px solid var(--card-border); border-radius: 13px; background: var(--logo-surface); }
+.platformLogo { width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center; padding: 5px; border: 1px solid var(--card-border); border-radius: 11px; background: var(--logo-surface); }
+.platformLogo > span { font-size: .7rem; font-weight: 900; letter-spacing: -.04em; }
 .platformLogo img { max-width: 100%; max-height: 100%; object-fit: contain; }

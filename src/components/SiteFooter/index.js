@@ -12,6 +12,7 @@ export default function SiteFooter() {
     <nav aria-label="Footer navigation">
       <Link to="/experience">Experience</Link>
       <Link to="/projects">Projects</Link>
+      <Link to="/blog">Writing</Link>
       <Link to="/achievements">Achievements</Link>
       <Link to="/contact">Contact</Link>
     </nav>
