@@ -11,6 +11,7 @@
         var signaturePreload = document.createElement('link');
         signaturePreload.rel = 'preload';
         signaturePreload.as = 'image';
+        signaturePreload.fetchPriority = 'high';
         signaturePreload.href = '/brand/signature-' + (isDark ? 'cream' : 'ink') + '.svg';
         document.head.appendChild(signaturePreload);
       } catch (_) {}
