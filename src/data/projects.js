@@ -105,12 +105,12 @@ export const projects = [
     flow: ['ERD & 16-table schema', 'Oracle DDL & triggers', 'PL/SQL & analytical queries'],
     diagrams: [
       {
-        src: '/images/csedu/bdmo-erd.jpeg',
+        src: '/images/csedu/bdmo-erd.webp',
         alt: 'Entity-relationship diagram for the Bangladesh Mathematical Olympiad database',
         caption: 'Entity-relationship diagram showing 8 entity tables and 8 relationship tables.'
       },
       {
-        src: '/images/csedu/bdmo-schema.jpeg',
+        src: '/images/csedu/bdmo-schema.webp',
         alt: 'Relational schema diagram for the Bangladesh Mathematical Olympiad database',
         caption: 'Relational schema diagram mapping primary keys and foreign-key constraints.'
       }

@@ -4,9 +4,15 @@
     <meta charset="utf-8" />
     <script>
       try {
-        if (localStorage.getItem('theme') === 'dark') {
+        var isDark = localStorage.getItem('theme') === 'dark';
+        if (isDark) {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
+        var signaturePreload = document.createElement('link');
+        signaturePreload.rel = 'preload';
+        signaturePreload.as = 'image';
+        signaturePreload.href = '/brand/signature-' + (isDark ? 'cream' : 'ink') + '.svg';
+        document.head.appendChild(signaturePreload);
       } catch (_) {}
     </script>
     <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/brand/favicon.svg?v=fold-20261227" sizes="any" />
