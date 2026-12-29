@@ -3,8 +3,7 @@ import styles from './Brand.module.css';
 
 export function Signature({ className = '' }) {
   return <span className={`${styles.art} ${styles.signature} ${className}`} aria-hidden="true">
-    <img className={styles.light} src="/brand/signature-ink.svg" alt="" fetchPriority="high" />
-    <img className={styles.dark} src="/brand/signature-cream.svg" alt="" fetchPriority="high" />
+    <img className={styles.signatureImage} src="/brand/signature-ink.svg" alt="" fetchPriority="high" />
   </span>;
 }
 
